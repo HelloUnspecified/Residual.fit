@@ -1,0 +1,203 @@
+---
+// The layout for a release note, src/pages/releases/<version>.md, served at /releases/<version>/ (the app's update
+// screen links to these, so the address never moves). The note is plain Markdown; src/lib/releases.ts reads its
+// headings into the page's parts and this draws them: the opening with "In this release" and its counts, What's
+// new as cards, Also changed as rows, Smaller changes in groups, Fixed as disclosures, and the close.
+// Frontmatter: title ("Residual 1.1.0"), metaTitle, description, lead, released (the day it reached the App Store),
+// updated (the last edit), highlights (the roadmap's Shipped row; see .claude/rules/roadmap.md). The page shows
+// `released`, or `updated` until there is one, at the top, and "Last updated" at the foot. Everything reads
+// without JavaScript: the disclosures are <details>. .claude/rules/releases.md is the writer's guide.
+import '../styles/help.css';
+import '../styles/release.css';
+import Layout from './Layout.astro';
+import Footer from '../components/Footer.astro';
+import Item from '../components/release/Item.astro';
+import { readRelease, countOf } from '../lib/releases';
+import { compareVersions, parseDay } from '../lib/roadmap';
+
+const { frontmatter, file } = Astro.props;
+const version = String(file).replace(/^.*\//, '').replace(/\.md$/, '');
+const where = `src/pages/releases/${version}.md`;
+const notes = readRelease(await Astro.slots.render('default'), where);
+if (notes.problems.length) throw new Error(`The release notes don't follow the conventions in .claude/rules/releases.md:\n${notes.problems.join('\n')}`);
+
+const shown = frontmatter.released ?? frontmatter.updated;
+const day = (text: string) => parseDay(text) ?? undefined;
+
+// The other notes, newest first, from the file names alone: importing the pages here would import this layout
+// from itself.
+const versions = Object.keys(import.meta.glob('../pages/releases/*.md'))
+  .map((path) => path.replace(/^.*\//, '').replace(/\.md$/, ''))
+  .sort((a, b) => compareVersions(b, a));
+const others = versions.filter((v) => v !== version);
+const newest = versions[0];
+
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+const counts = [
+  notes.changed && { href: `#${notes.changed.id}`, n: countOf(notes.changed), words: plural(countOf(notes.changed), 'more change', 'more changes') },
+  notes.smaller && { href: `#${notes.smaller.id}`, n: countOf(notes.smaller), words: plural(countOf(notes.smaller), 'smaller one', 'smaller ones') },
+  notes.fixed && { href: `#${notes.fixed.id}`, n: countOf(notes.fixed), words: plural(countOf(notes.fixed), 'fix', 'fixes') },
+].filter((c): c is { href: string; n: number; words: string } => Boolean(c && c.n));
+const heading = String(frontmatter.title).replace(new RegExp(`\\s*${version.replace(/\./g, '\\.')}$`), '');
+---
+<Layout title={frontmatter.metaTitle ?? frontmatter.title} description={frontmatter.description} modified={day(frontmatter.updated)} plain>
+  <article class="release wrap">
+    <div class="col">
+      <header class="intro">
+        <p class="kicker">Release notes</p>
+        <h1>{heading} <span class="nums">{version}</span></h1>
+        {shown && <p class="intro__date"><time datetime={day(shown)}>{shown}</time></p>}
+        {frontmatter.lead && <p class="intro__lead">{frontmatter.lead}</p>}
+        {newest !== version && compareVersions(newest, version) > 0 && (
+          <p class="intro__newer">A newer version is out. <a class="link" href={`/releases/${newest}/`}>Read the {newest} notes</a></p>
+        )}
+
+        {(notes.new || counts.length > 0) && (
+          <nav class="inthis" aria-labelledby="inthis-title">
+            <h2 id="inthis-title" class="kicker">In this release</h2>
+            {notes.new && (
+              <ul class="inthis__list">
+                {notes.new.items.map((item) => <li><a href={`#${item.id}`} set:html={item.title} /></li>)}
+              </ul>
+            )}
+            {counts.length > 0 && (
+              <p class="inthis__counts">
+                {counts.map((c) => <a href={c.href}><span class="nums">{c.n}</span> {c.words}</a>)}
+              </p>
+            )}
+          </nav>
+        )}
+
+        {notes.intro && <div class="intro__note release-text" set:html={notes.intro} />}
+      </header>
+
+      {notes.new && (
+        <section class="sec" aria-labelledby={notes.new.id}>
+          <h2 class="sec__head" id={notes.new.id} set:html={notes.new.title} />
+          {notes.new.lead && <div class="sec__lead release-text" set:html={notes.new.lead} />}
+          <div class="features">
+            {notes.new.items.map((item) => <Item item={item} kind="feature" />)}
+          </div>
+        </section>
+      )}
+
+      {notes.changed && (
+        <section class="sec" aria-labelledby={notes.changed.id}>
+          <h2 class="sec__head" id={notes.changed.id} set:html={notes.changed.title} />
+          {notes.changed.lead && <div class="sec__lead release-text" set:html={notes.changed.lead} />}
+          <div class="rows">
+            {notes.changed.items.map((item) => <Item item={item} kind="row" />)}
+          </div>
+        </section>
+      )}
+
+      {notes.smaller && (
+        <section class="sec" aria-labelledby={notes.smaller.id}>
+          <h2 class="sec__head" id={notes.smaller.id} set:html={notes.smaller.title} />
+          <div class="also">
+            {notes.smaller.items.map((g) => (
+              <div class="also__group">
+                {g.title && <h3 class="kicker" id={g.id} set:html={g.title} />}
+                <div class="release-text" set:html={g.list} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {notes.fixed && (
+        <section class="sec" aria-labelledby={notes.fixed.id}>
+          <h2 class="sec__head" id={notes.fixed.id} set:html={notes.fixed.title} />
+          <div class="groups">
+            {notes.fixed.items.map((g, i) => g.title ? (
+              <details class="group" id={g.id} open={i === 0}>
+                <summary><span set:html={g.title} /> <span class="nums">{g.count}</span></summary>
+                <div class="group__body release-text" set:html={g.list} />
+              </details>
+            ) : (
+              <div class="group group__body release-text" set:html={g.list} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      <footer class="close">
+        <p>Something wrong? <a class="link" href="/support/">Support</a> reaches us.</p>
+        <p class="close__links">
+          {others.map((v) => <a class="link" href={`/releases/${v}/`}>The {v} notes</a>)}
+          <a class="link" href="/roadmap/">The roadmap</a>
+        </p>
+        {frontmatter.updated && <p class="close__updated">Last updated <time datetime={day(frontmatter.updated)}>{frontmatter.updated}</time></p>}
+      </footer>
+    </div>
+  </article>
+  <Footer />
+</Layout>
+
+<style>
+  /* The same top padding as .doc and the help, so the notes sit under the absolute header. */
+  .release { padding-top: 8rem; }
+  .col { max-width: 46rem; margin-inline: auto; }
+  .nums { font-family: var(--font-head); font-variant-numeric: tabular-nums; }
+  :target { scroll-margin-top: 1.5rem; }
+
+  /* The opening: what this release is, in one screen on a phone. */
+  .intro h1 { margin-top: 0.4rem; font-family: var(--font-head); font-weight: 500; font-size: clamp(2.25rem, 1.6rem + 3vw, 3.75rem); line-height: 1.04; letter-spacing: -0.026em; }
+  .intro h1 .nums { font-variant-numeric: normal; }
+  .intro__date { margin-top: 0.5rem; color: var(--label2); font-size: var(--step-small); }
+  .intro__lead { margin-top: 1rem; font-size: clamp(1.125rem, 1.05rem + 0.5vw, 1.375rem); line-height: 1.42; letter-spacing: -0.008em; max-width: 38rem; }
+  .intro__newer { margin-top: 1rem; font-size: var(--step-small); }
+
+  /* "In this release": the headline changes as jump links, one a line on a phone, then the counts. */
+  .inthis { margin-top: 1.5rem; }
+  .inthis__list { margin-top: 0.5rem; border-top: 1px solid var(--separator); }
+  .inthis__list li { border-bottom: 1px solid var(--separator); }
+  .inthis__list a { display: flex; align-items: baseline; gap: 0.75rem; padding-block: 0.6rem; color: var(--text); text-decoration: none; font-weight: 500; font-size: 1.0625rem; line-height: 1.35; }
+  .inthis__list a::after { content: '↓'; margin-left: auto; color: var(--label3); font-weight: 400; }
+  .inthis__counts { margin-top: 0.75rem; max-width: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 1rem; }
+  .inthis__counts a { text-decoration: none; color: var(--key); font-weight: 500; }
+  .inthis__counts .nums { font-weight: 600; }
+  @media (min-width: 40em) {
+    .inthis__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .inthis__list a:hover { color: var(--key); }
+    .inthis__counts a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+  }
+
+  /* The note about your other iPhones: the help's [!NOTE] callout, a card on the page's ground. */
+  .intro__note { margin-top: 1.75rem; }
+  .intro__note :global(.callout p) { font-size: 1rem; line-height: 1.5; }
+
+  .sec { margin-top: clamp(3.5rem, 8vw, 6rem); }
+  .sec__head { font-family: var(--font-head); font-weight: 500; font-size: var(--step-title); line-height: 1.15; letter-spacing: -0.02em; scroll-margin-top: 1.5rem; }
+  .sec__lead { margin-top: 0.5rem; color: var(--label2); font-size: 1rem; }
+
+  .features { display: grid; gap: 1rem; margin-top: 1.25rem; }
+  .rows { margin-top: 1.25rem; background: var(--card); border-radius: var(--radius-card); padding-inline: clamp(1.25rem, 3vw, 2rem); }
+
+  /* Smaller changes: short lines grouped by where they are in the app, two columns on a wide screen. */
+  .also { margin-top: 1.25rem; display: grid; gap: 1.75rem; }
+  .also__group .release-text { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; }
+  @media (min-width: 52em) { .also { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.5rem; } }
+
+  /* Fixed: one card, a disclosure per group with its count on the right. */
+  .groups { margin-top: 1.25rem; background: var(--card); border-radius: var(--radius-card); padding-inline: clamp(1.25rem, 3vw, 2rem); }
+  .group + .group { border-top: 1px solid var(--separator); }
+  .group > summary { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; cursor: pointer; list-style: none; font-weight: 600; font-size: 1.0625rem; scroll-margin-top: 1.5rem; }
+  .group > summary::-webkit-details-marker { display: none; }
+  .group > summary .nums { margin-left: auto; color: var(--label2); font-weight: 600; }
+  .group > summary::after { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--label3); border-bottom: 2px solid var(--label3); transform: translateY(-0.15rem) rotate(45deg); }
+  .group[open] > summary::after { transform: translateY(0.1rem) rotate(-135deg); }
+  .group__body { padding-bottom: 1.25rem; font-size: 1rem; line-height: 1.5; }
+  div.group__body { padding-top: 1.25rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .group > summary::after { transition: transform var(--t-ui) var(--ease-out); }
+  }
+
+  /* The close of the notes. */
+  .close { margin-top: clamp(3rem, 7vw, 5rem); padding-top: 1.5rem; padding-bottom: clamp(4rem, 8vw, 6rem); border-top: 1px solid var(--separator); display: grid; gap: 0.6rem; }
+  .close p + p { margin-top: 0; }
+  .close__links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; font-size: 1rem; }
+  .close__updated { color: var(--label2); font-size: var(--step-small); }
+</style>
