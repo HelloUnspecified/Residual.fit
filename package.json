@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/check-app-version.mjs && node scripts/check-roadmap.mjs && node scripts/check-compare.mjs",
+    "prebuild": "node scripts/check-app-version.mjs && node scripts/check-roadmap.mjs && node scripts/check-compare.mjs && node scripts/check-release-links.mjs",
     "build": "astro build && pagefind --site dist/client",
     "preview": "astro preview",
     "astro": "astro",
@@ -17,6 +17,7 @@
     "@astrojs/markdown-satteri": "^0.4.4",
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^7.4.0",
+    "github-slugger": "^2.0.0",
     "pagefind": "^1.6.0"
   }
 }

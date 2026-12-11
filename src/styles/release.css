@@ -1,0 +1,28 @@
+/* The release notes' Markdown, inside the cards layouts/Release.astro draws: what src/lib/release-markdown.mjs
+   makes of a note, which no component's scoped style can reach. Loaded by layouts/Release.astro only, after
+   help.css, whose callout, kicker and path it shares. Colors, type and spacing are the tokens in global.css. */
+
+/* Lists, with the roadmap's drawn bullet in the tertiary label. */
+.release-text ul { display: grid; gap: 0.55rem; padding: 0; list-style: none; }
+.release-text li { position: relative; padding-left: 1.1rem; }
+.release-text li::before { content: ''; position: absolute; left: 0.1rem; top: 0.66em; width: 0.32rem; height: 0.32rem; border-radius: 50%; background: var(--label3); }
+.release-text p { max-width: none; }
+.release-text :is(p, ul) + :is(p, ul) { margin-top: 0.75rem; }
+.release-text a:not([class]) { color: var(--key); text-decoration: none; }
+.release-text a:not([class]):hover { text-decoration: underline; text-underline-offset: 0.18em; }
+
+/* [Help] at the end of a line: small, and kept whole. */
+.help-s { display: inline-block; margin-left: 0.15rem; font-size: 0.875rem; white-space: nowrap; }
+
+/* A label in backticks with no arrow: the chip the app puts on a meal that drifted, Off plan, in its amber. Amber
+   means what it means on Today, so it's only for that chip. A path, with arrows, is help.css's bold path. */
+.chip { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--amber-wash); color: var(--amber); font-weight: 600; font-size: 0.9375rem; white-space: nowrap; }
+
+/* A text-only figure in a note (HTML, the one place a note uses it): the number a change is about, in the rounded face,
+   before and now. `<p class="was">` is the struck-through before. */
+.figure-nums { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; margin: 0; padding: 1rem 1.1rem; border-radius: var(--radius-row); background: var(--bg); }
+.figure-nums p { display: grid; margin: 0; }
+.figure-nums b { font-family: var(--font-head); font-weight: 600; font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.01em; }
+.figure-nums span { color: var(--label2); font-size: var(--step-small); }
+.figure-nums .was b { color: var(--label3); text-decoration: line-through; text-decoration-thickness: 2px; }
+.figure-nums .arrow { color: var(--label3); font-size: 1.25rem; }

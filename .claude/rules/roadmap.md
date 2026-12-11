@@ -34,7 +34,7 @@ The page draws everything from `src/content/roadmap.ts`, in the file's order, pl
 
 ## When a version ships
 
-1. Write its release notes, `src/pages/releases/<version>.md`, with `highlights` in the frontmatter: two to four plain headline changes. Quote any that contain ": ", or YAML reads them as keys (the check says so). The row's date is `updated`; add `released: <date>` too the first time the notes are edited after the release, so the row keeps the release day.
+1. Write its release notes, `src/pages/releases/<version>.md`, in the form `.claude/rules/releases.md` describes, with `highlights` in the frontmatter: two to four plain headline changes. Quote any that contain ": ", or YAML reads them as keys (the check says so). The row's date is `updated`; add `released: <date>` too the first time the notes are edited after the release, so the row keeps the release day.
 2. Take its item out of Now (or move the parts that didn't make it).
 3. Bump `updated` in `src/content/roadmap.ts`.
 

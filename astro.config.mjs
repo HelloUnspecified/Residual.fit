@@ -7,6 +7,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { roadmap } from './src/content/roadmap.ts';
 import { parseDay } from './src/lib/roadmap.ts';
 import { helpMdast, helpHast } from './src/lib/help-markdown.mjs';
+import { releaseMdast, releaseHast } from './src/lib/release-markdown.mjs';
 
 // Each Markdown page states when it last changed (`updated:` in its frontmatter, read the same way as
 // layouts/Doc.astro). The sitemap gives those pages that date as lastmod. The other pages are built from many
@@ -54,9 +55,10 @@ export default defineConfig({
     }),
   ],
   // Astro's own Markdown processor, with the help's conventions (callouts, in-app paths, screenshots, tables) for
-  // src/content/help/ only; the plugins leave every other Markdown page as it was. See src/lib/help-markdown.mjs.
+  // src/content/help/ only, and the release notes' for src/pages/releases/ only; the plugins leave every other
+  // Markdown page as it was. See src/lib/help-markdown.mjs and src/lib/release-markdown.mjs.
   markdown: {
-    processor: satteri({ mdastPlugins: [helpMdast], hastPlugins: [helpHast] }),
+    processor: satteri({ mdastPlugins: [helpMdast, releaseMdast], hastPlugins: [helpHast, releaseHast] }),
   },
   // Keep HTML-aware whitespace handling: the page sets inline spans on separate source lines.
   compressHTML: true,

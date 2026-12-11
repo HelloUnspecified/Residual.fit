@@ -1,6 +1,6 @@
 /* The help pages' shared pieces: the small capitals over a group, the in-app path, and everything an article's
    Markdown turns into (src/lib/help-markdown.mjs), which no component's scoped style can reach. Loaded by
-   layouts/Help.astro only. Colors, type and spacing are the tokens in global.css. */
+   layouts/Help.astro, and by layouts/Release.astro for the callout, the kicker and the path. Colors, type and spacing are the tokens in global.css. */
 
 /* The kicker the app uses over a grouped list ("YOUR DAY"): small capitals in the tertiary label. */
 .kicker { font-family: var(--font-text); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--label3); }

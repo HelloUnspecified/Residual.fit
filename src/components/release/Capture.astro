@@ -1,0 +1,42 @@
+---
+/**
+ * A capture on a release notes card, from `![Alt](shot:name)` in the notes. A card is about one part of a screen,
+ * so a capture listed in `crops` is shown through a window on that part: the window's shape, and how far down the
+ * screen it sits (object-position's y). A capture with no crop is the whole screen in the phone, as the help draws it.
+ * Add a crop here when a new capture needs one; the notes themselves stay plain Markdown.
+ */
+import Shot from '../Shot.astro';
+import Phone from '../Phone.astro';
+import type { Shot as ShotRef } from '../../lib/releases';
+
+interface Props { shot: ShotRef; compact?: boolean }
+const { shot, compact = false } = Astro.props;
+
+const crops: Record<string, { ratio: string; y: string }> = {
+  // Lunch being logged: the plan, what you ate and each row's drift.
+  '04-log': { ratio: '1206 / 1230', y: '28%' },
+  // Lunch on Today with its Off plan chip.
+  '03a-drift': { ratio: '1206 / 290', y: '68.6%' },
+};
+const crop = crops[shot.name];
+---
+<figure class:list={['capture', { 'capture--compact': compact }]}>
+  {crop ? (
+    <div class="capture__crop" style={`--ratio: ${crop.ratio}; --y: ${crop.y}`}>
+      <Shot name={shot.name} alt={shot.alt} sizes="(max-width: 52em) 22rem, 15rem" widths={[420, 640, 900]} />
+    </div>
+  ) : (
+    <div class="capture__phone"><Phone name={shot.name} alt={shot.alt} sizes="12rem" /></div>
+  )}
+  {shot.caption && <figcaption set:html={shot.caption} />}
+</figure>
+
+<style>
+  .capture__crop { overflow: hidden; aspect-ratio: var(--ratio); border-radius: var(--radius-row); background: var(--bg); box-shadow: inset 0 0 0 1px var(--separator); }
+  .capture__crop :global(picture), .capture__crop :global(img) { display: block; width: 100%; height: 100%; }
+  .capture__crop :global(img) { object-fit: cover; object-position: 50% var(--y); }
+  .capture__phone { max-width: 12rem; }
+  /* A capture on a row in Also changed stays smaller than a card's, so the two tiers keep their order on a wide screen. */
+  .capture--compact { max-width: 24rem; }
+  figcaption { margin-top: 0.5rem; color: var(--label2); font-size: 0.8125rem; line-height: 1.4; }
+</style>
