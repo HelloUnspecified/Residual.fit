@@ -2,7 +2,7 @@
   "schema": 1,
   "latest": "1.1.0",
   "minimum": "1.1.0",
-  "title": "Update to Residual 1.1.0",
-  "message": "Size a food by the serving, try a food inside Close the residual before you apply, and keep a meal you're partway through logging, plus a round of bug fixes. Still on 1.0? This update also brings the subscriptions, so you can get started. Your days, foods and plans stay as they are.",
+  "title": "Update Residual to keep going",
+  "message": "Residual 1.1.0 fixes bugs that could delete a day synced from your other iPhone or save a second copy of a food you renamed. It also sizes foods by the serving and keeps a meal you're partway through logging. On 1.0? This adds the subscriptions too. Your days, foods and plans stay as they are.",
   "url": "https://residual.fit/releases/1.1.0/"
 }
