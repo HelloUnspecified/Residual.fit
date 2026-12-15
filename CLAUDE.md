@@ -29,6 +29,7 @@ repo; references to `Residual/Info.plist`, `Residual/Theme.swift` and `MacroSolv
 - `src/scripts/solve.js` + `demo-day.js`: a port of the app's `MacroSolver` (Mode B) re-balance that drives the `LiveSolve` demo. The copy in `LiveSolve` states the solver's rules (calories → protein → carbs, fat floats, ½×–2× bounds, 5 g grid), so a change to the solver must keep that copy true, and the reverse.
 - `src/styles/global.css`: tokens are the app's `DesignTokens` (its `DESIGN.md` §3.1), a light and a dark value; the page follows the visitor's appearance. Data has color, controls are the one key blue, no indigo anywhere. Type is the system's: SF, SF Rounded on titles and numbers, Roundo for the wordmark alone. `src/styles/today.css` holds the working Today fragments' styles.
 - `public/`: served as is. See `.claude/rules/public.md` before touching the share page, `_headers`, or `.well-known/`.
+- `src/pages/get.astro`: residual.fit/get, the one download link for posts, ads and bios. A server route: iPhones and iPads get a 302 to the App Store campaign link for their `?src=` (ig, li, web, direct), everything else gets a page with a QR code. See `.claude/rules/server-routes.md`.
 - `functions/api/subscribe.ts`: Loops newsletter sign-up for the app. See `.claude/rules/functions.md`.
 
 ## Conventions

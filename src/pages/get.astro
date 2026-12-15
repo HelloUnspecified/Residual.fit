@@ -1,0 +1,97 @@
+---
+// residual.fit/get: the one download link that every post, ad and bio uses (RES-79). The slides and captions
+// never need to change, wherever the visitor reads them.
+//
+// An iPhone or iPad is sent straight to the App Store with a 302, before any page loads: on a phone, every step
+// before the Get button costs installs. Everyone else (a Mac or PC, which is much of LinkedIn, or Android) sees
+// this page: a QR code to scan with an iPhone, and the store button. The rules (which sources count, how a
+// device is told apart, the campaign link) live in src/lib/get.ts, tested in tests/get.test.ts.
+//
+// This is a server route (prerender = false), like src/pages/api/subscribe.ts, because the answer depends on
+// who asks. So the response must never be cached as one page for everybody: `Vary: User-Agent`, and private.
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../site';
+import { campaignOf, deviceOf, sourceOf, storeUrl } from '../lib/get';
+import { qrSvgPath } from '../lib/qr';
+
+export const prerender = false;
+
+const params = Astro.url.searchParams;
+const source = sourceOf(params.get('src'));
+const fromQr = params.get('qr') === '1';
+const store = storeUrl(site.appStoreId, site.appStoreProviderToken, campaignOf(source, fromQr));
+const device = deviceOf(Astro.request.headers.get('user-agent'));
+const noStore = { 'Cache-Control': 'private, no-store', Vary: 'User-Agent' };
+
+if (device === 'ios') {
+  return new Response(null, { status: 302, headers: { Location: store, ...noStore } });
+}
+for (const [name, value] of Object.entries(noStore)) Astro.response.headers.set(name, value);
+
+// The QR code opens this same page on the phone that scans it, which sends that phone on to the store. It keeps
+// the source and adds qr=1, so App Analytics can tell "saw it on LinkedIn, scanned it" from a tap on a phone.
+const qrTarget = `${new URL('/get', Astro.site).href}?src=${source}&qr=1`;
+const qr = qrSvgPath(qrTarget);
+const points = [`${site.trialDays}-day free trial`, 'No account needed', 'No tracking'];
+---
+<Layout title="Get Residual for iPhone" description={`Download Residual from the App Store. The first ${site.trialDays} days are free, with no account needed.`} plain noindex>
+  <section class="get wrap" aria-labelledby="get-title">
+    <div class="frame get__grid">
+      <div class="get__copy">
+        <h1 id="get-title" class="head">Residual is for iPhone.</h1>
+        {device === 'android'
+          ? <p class="lead">There’s no Android version yet. If there’s an iPhone nearby, scan the code with its camera to open Residual in the App Store.</p>
+          : <p class="lead">Scan the code with your iPhone’s camera to open Residual in the App Store.</p>}
+        <ul class="get__points">
+          {points.map((p) => (
+            <li>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" /></svg>
+              {p}
+            </li>
+          ))}
+        </ul>
+        <div class="get__actions"><a class="button" href={store} data-store>Open in the App Store</a></div>
+        <p class="get__note">Residual is not medical advice; your targets are yours to set.</p>
+      </div>
+      <figure class="get__code">
+        <svg viewBox={`0 0 ${qr.size} ${qr.size}`} role="img" aria-label="QR code that opens Residual in the App Store" shape-rendering="crispEdges">
+          <rect width={qr.size} height={qr.size} class="get__qr-bg" />
+          <path d={qr.d} class="get__qr-fg" />
+        </svg>
+        <figcaption>Point your iPhone’s camera here</figcaption>
+      </figure>
+    </div>
+  </section>
+  <Footer />
+</Layout>
+
+<script>
+  // iPadOS Safari asks for desktop sites by default and reports itself as a Mac, so the server can't tell it from
+  // one. A "Mac" with a touch screen is an iPad: send it on to the store the way the server sends an iPhone.
+  const link = document.querySelector<HTMLAnchorElement>('[data-store]');
+  if (link && /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) location.replace(link.href);
+</script>
+
+<style>
+  .get { padding-top: 8rem; padding-bottom: var(--section); }
+  .get__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); column-gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+  .get__copy .lead { margin-top: 1.25rem; }
+  .get__points { display: grid; gap: 0.75rem; margin-top: 2rem; font-size: var(--step-body); font-weight: 600; }
+  .get__points li { display: flex; align-items: center; gap: 0.75rem; }
+  .get__points svg { flex: none; stroke: var(--eaten); }
+  .get__actions { margin-top: 2.25rem; }
+  .get__note { margin-top: 1.5rem; font-size: var(--step-small); color: var(--label2); }
+  .get__code { margin: 0; background: var(--card); border-radius: var(--radius-card); padding: 1.5rem; display: grid; gap: 1rem; justify-items: center; }
+  .get__code svg { width: 100%; height: auto; display: block; border-radius: 12px; }
+  /* The code stays dark on light in both appearances: some phone cameras won't read a light-on-dark code, so
+     these two are fixed colors rather than tokens that flip in dark mode. */
+  .get__qr-bg { fill: #FFFFFF; }
+  .get__qr-fg { fill: #000000; }
+  .get__code figcaption { font-size: var(--step-small); color: var(--label2); text-align: center; }
+
+  @media (max-width: 48em) {
+    .get__grid { grid-template-columns: minmax(0, 1fr); row-gap: 2.5rem; }
+    .get__code { max-width: 20rem; }
+  }
+</style>
