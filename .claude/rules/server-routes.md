@@ -1,12 +1,15 @@
 ---
 paths:
   - src/pages/api/**
+  - src/pages/get.astro
   - wrangler.jsonc
 ---
 
 # Server routes (the Cloudflare Worker)
 
-- `src/pages/api/subscribe.ts` is the site's only server route (`export const prerender = false`); every other page is prerendered. It runs in the site's Worker through `@astrojs/cloudflare`.
+- There are two server routes (`export const prerender = false`); every other page is prerendered. Both run in the site's Worker through `@astrojs/cloudflare`:
+  - `src/pages/api/subscribe.ts`, the newsletter sign-up (the rest of this file).
+  - `src/pages/get.astro`, residual.fit/get, the download link the posts and ads use (RES-79). An iPhone or iPad gets a 302 to the App Store; anything else gets the page with a QR code. Its rules (allowed `src` values, device detection, the campaign link) are in `src/lib/get.ts`, tested in `tests/get.test.ts`; the QR encoder is `src/lib/qr.ts`, no dependency. Its responses vary by device, so they carry `Cache-Control: private, no-store` and `Vary: User-Agent`; keep both. The campaign link needs `appStoreProviderToken` in `src/site.ts`; empty, it falls back to the plain store link.
 - It is called by the iOS app (sends no `Origin`) and by the site footer. Keep the request/response contract in its header comment current; the app depends on it.
 - **Double opt-in through the form endpoint.** Sign-ups go to the Residual Loops account's form endpoint (`LOOPS_FORM_ENDPOINT`), the only Loops endpoint gated behind double opt-in. Don't switch to the contacts API: it skips the confirmation email, so anyone could subscribe someone else's address.
 - Never send `userGroup` (the one field the form endpoint changes on an existing contact). Don't add update, upsert or unsubscribe paths.

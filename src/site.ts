@@ -7,6 +7,12 @@
 // The link has no storefront (/us/) so Apple sends each visitor to their own country's store.
 const appStoreId = '6782665400';
 
+// The developer account's provider token for App Store campaign links (App Store Connect → App Analytics →
+// Campaigns → Generate a campaign link; it's the `pt` value). residual.fit/get (src/pages/get.astro) adds it with a
+// campaign token per source, so installs from each post show up by source. Left empty, /get sends visitors to the
+// plain store link and nothing is counted by campaign.
+const appStoreProviderToken = '';
+
 export const site = {
   name: 'Residual',
   tagline: 'A day of eating, solved.',
@@ -19,6 +25,7 @@ export const site = {
   definition:
     'Residual is an iPhone meal planner and tracker for people who eat to calorie and macro targets: it builds a plan that hits them, and as you log what you actually ate, a deterministic solver re-sizes the meals still ahead so the day lands inside your ranges.',
   appStoreId,
+  appStoreProviderToken,
   appStoreLive: appStoreId !== '',
   appStoreUrl: appStoreId ? `https://apps.apple.com/app/id${appStoreId}` : 'https://apps.apple.com/app/residual/id0000000000',
   supportEmail: 'support@residual.fit',
