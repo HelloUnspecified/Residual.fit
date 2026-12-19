@@ -22,7 +22,7 @@ A saved meal is a set of foods eaten together at fixed amounts. A recipe is one 
 
 ## Import one from a link
 
-1. On the **Recipes** tab, tap the link button at the top, or **Import from a link** when you have no recipes yet.
+1. On the **Recipes** tab, tap the arrow at the left end of **Add a recipe**, or **Import from a link** when you have no recipes yet.
 2. Paste the recipe page's link into **Recipe link** and tap **Read the recipe**. Your iPhone fetches that page from its website and reads its ingredients. Nothing is sent to Residual or to Claude.
 3. Each ingredient comes in as a row, worded as the page wrote it. Tap **Match** on each one to pick its food; the search opens on that ingredient. Swipe left on any you don't want to remove it.
 4. When the food you pick can weigh the page's amount, the amount fills in, in the page's unit. Otherwise the row says "Set the amount the recipe uses."
