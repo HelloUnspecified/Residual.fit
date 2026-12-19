@@ -3,7 +3,7 @@ title: Make a recipe
 description: Turn a dish you make from weighed ingredients into one food, weigh it when it’s done, and add it to any meal by the gram.
 lead: "A recipe is a dish you make from weighed ingredients: a stew, a chopped salad, a sauce. Residual adds up what went in, and the dish becomes one food you add by the gram. The planner and Suggest a fix can reach for it like any other food."
 order: 5
-updated: 13 November 2026
+updated: 19 December 2026
 since: "1.0"
 ---
 
@@ -19,6 +19,16 @@ A saved meal is a set of foods eaten together at fixed amounts. A recipe is one 
 4. Under The dish, enter the **Finished weight** if you cooked it. Leave it blank for something that weighs what went in, like a salad.
 5. Use the **Makes 1 serving** stepper to say how many servings the dish makes, up to 50.
 6. Tap **Done**. A recipe needs a name to be kept.
+
+## Import one from a link
+
+1. On the **Recipes** tab, tap the link button at the top, or **Import from a link** when you have no recipes yet.
+2. Paste the recipe page's link into **Recipe link** and tap **Read the recipe**. Your iPhone fetches that page from its website and reads its ingredients. Nothing is sent to Residual or to Claude.
+3. Each ingredient comes in as a row, worded as the page wrote it. Tap **Match** on each one to pick its food; the search opens on that ingredient. Swipe left on any you don't want to remove it.
+4. When the food you pick can weigh the page's amount, the amount fills in, in the page's unit. Otherwise the row says "Set the amount the recipe uses."
+5. Tap **Save** once every ingredient is matched or removed. The recipe's name, servings, who it's from and the page's link come along. The method stays on the website.
+
+Nothing is matched for you. Some sites don't put their recipes in a form the app can read; add those by hand. Then weigh the finished dish, as below.
 
 ## Weigh the finished dish
 
