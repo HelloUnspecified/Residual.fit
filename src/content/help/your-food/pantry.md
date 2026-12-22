@@ -58,6 +58,6 @@ From then on, plans use whole servings of the food, and Close the residual moves
 
 > [!NOTE] Foods already in your meals
 >
-> Turning the switch on changes the pantry food, not the meals that already hold it. In a meal, tap the unit beside a food's amount and pick **Servings** to change one yourself. The **+** and **−** then move a whole serving, and you can still type a half; Residual keeps it.
+> Turning the switch on reaches the food everywhere it's still ahead: every meal you haven't logged, a plan's review, Close the residual, Recalibrate and Suggest a fix all show it in servings. Its amount doesn't move until the next re-size, which moves whole servings. Logged meals and dishes stay as they are, and so does a unit you picked for the food in a meal yourself. Turn the switch off and those foods go back. In servings, the **+** and **−** move a whole serving, and you can still type a half; Residual keeps it.
 
 If you change the serving size later, every meal you haven't logged follows, and so do your saved meals. Logged meals keep what you ate. Recipes stay in grams: weigh what you took.
