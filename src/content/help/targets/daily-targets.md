@@ -50,7 +50,7 @@ No numbers from a coach or dietitian? Tap **Calculate from your body**. The calo
 
 ## How portions round
 
-Under Portions, **Round portions to** sets the grid planned portions snap to: Exact, 1 g, 5 g or 10 g. It's 5 g unless you change it. A food sized by the serving always moves a whole serving at a time, whatever this is set to.
+Under Portions, **Round portions to** sets the grid planned portions snap to: Exact, 1 g, 5 g or 10 g. It's 5 g unless you change it. A food measured in servings is always planned and re-sized in whole servings, whatever this is set to.
 
 ## When a change leaves a plan off
 

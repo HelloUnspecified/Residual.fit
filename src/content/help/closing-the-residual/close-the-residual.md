@@ -29,7 +29,7 @@ The math is deterministic. The same day gives the same answer every time, and th
 
 ## How far it goes
 
-Targets land in the order on `More → Daily targets`, and a target set to **Floats** comes last. Each portion stays between about half and double its plan, and new amounts snap to your portion rounding; a food sized by the serving moves a whole serving at a time. [How calories, portions and re-sizing are worked out](/help/reference/how-the-numbers-work/) has every rule the solver keeps to.
+Targets land in the order on `More → Daily targets`, and a target set to **Floats** comes last. Each portion stays between about half and double its plan, and new amounts snap to your portion rounding; a food measured in servings moves a whole serving at a time. [How calories, portions and re-sizing are worked out](/help/reference/how-the-numbers-work/) has every rule the solver keeps to.
 
 When the meals ahead can't land the day inside those limits, Today says so: “Dinner alone can't fully recover.” Close the residual still gets as close as it can. [When the day can't land](/help/closing-the-residual/when-the-day-cant-land/) covers the ways out.
 

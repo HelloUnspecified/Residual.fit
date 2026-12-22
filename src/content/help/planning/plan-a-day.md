@@ -58,7 +58,7 @@ Whoever writes the plan, Residual holds it to a plausible day before you see it:
 - no more than 30 g of a fat, such as oil or butter, in one meal;
 - no meal over half the day's calories.
 
-Then the solver sizes every portion to land your targets. A food you size by the serving is planned in whole servings. See [Keep a pantry, and size foods by the serving](/help/your-food/pantry/).
+Then the solver sizes every portion to land your targets. A food measured in servings is planned in whole servings. See [Keep a pantry, and pick each food's unit](/help/your-food/pantry/).
 
 ## Set how you like to eat
 

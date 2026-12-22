@@ -44,7 +44,7 @@ Each item shows the total amount, in grams (mL for a drink) with the US measure 
 
 - Tap an item to check it off. It stays on the list, crossed through, so you can see what's done.
 - If more of a food is planned after you checked it off, the item says how much more.
-- A food you size by the serving shows how many servings to buy instead of the US measure.
+- A food measured in servings shows how many servings to buy instead of the US measure.
 - **Uncheck all** clears every check.
 - The share button at the top right sends the list as text, to Notes, Messages or anywhere else.
 

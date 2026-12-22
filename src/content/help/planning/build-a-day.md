@@ -29,7 +29,7 @@ Tap **Add a time** in the meal. It becomes **Planned for**, with a time you can 
 
 The minus and plus buttons step by your portion rounding, 5 g unless you've changed it under `More → Daily targets`.
 
-Tap the unit beside a food's amount to measure that food differently, such as cups for milk. A drink, or a food whose density is known, can be shown in cups, tablespoons, teaspoons, milliliters or fluid ounces. A food with a known serving weight can also be shown in **Servings**, and then steps a whole serving at a time. Whatever the unit, the amount is kept as a weight. See [How calories, portions and re-sizing are worked out](/help/reference/how-the-numbers-work/).
+Tap the unit beside a food's amount to measure it differently in this meal, such as cups for milk; to change it everywhere, pick a unit under **Measure in** on its pantry food. A drink, or a food whose density is known, can be shown in cups, tablespoons, teaspoons, milliliters or fluid ounces. A food with a known serving weight can also be shown in **Servings**, and then steps half a serving at a time. Whatever the unit, the amount is kept as a weight. See [How calories, portions and re-sizing are worked out](/help/reference/how-the-numbers-work/).
 
 ## Change a meal's foods
 

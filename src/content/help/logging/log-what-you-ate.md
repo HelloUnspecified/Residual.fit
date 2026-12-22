@@ -21,7 +21,7 @@ Nothing you change here counts until you tap **Log meal**.
 4. If you ate something extra, tap **Add what you ate** and find it. [Find a food](/help/your-food/find-a-food/) covers search, barcodes and labels.
 5. Tap **Log meal** at the bottom. It shows what you're logging, for example **Log meal · 609 kcal**.
 
-The **+** and **−** move by your portion rounding, 5 g unless you've changed it under `More → Daily targets`. A food measured in Servings moves a whole serving at a time.
+The **+** and **−** move by your portion rounding, 5 g unless you've changed it under `More → Daily targets`. A food measured in Servings moves half a serving at a time.
 
 ## What you see while you log
 
