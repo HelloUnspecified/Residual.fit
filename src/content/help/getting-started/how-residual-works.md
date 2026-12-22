@@ -38,4 +38,4 @@ It doesn't import from other trackers, and there is no dashboard for a coach to 
 
 > [!NOTE] Not medical advice
 >
-> Residual is a tool for hitting numbers you choose. It doesn't know your medical history or allergies. Talk to a doctor or registered dietitian before changing how you eat.
+> Residual is a tool for hitting numbers you choose. It doesn't know your medical history, and Foods to avoid can't see every ingredient in a dish. Talk to a doctor or registered dietitian before changing how you eat.
