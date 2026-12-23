@@ -4,7 +4,7 @@ title: Privacy
 metaTitle: Privacy policy
 description: What Residual stores, what leaves your phone, who receives it and why, and how to delete it.
 lead: Residual keeps your food and your targets on your iPhone and in your own iCloud. There is no account, no sign-in and no tracking. This page lists everything that leaves your phone, who receives it, and how to delete it.
-updated: 13 November 2026
+updated: 23 December 2026
 ---
 
 Using Residual is also governed by our [Terms of Use](/terms/).
@@ -34,7 +34,7 @@ Your targets, days, meals, foods, pantry, favorites, saved foods and food librar
 ## What never leaves your iPhone
 
 - **Body measurements.** The age, sex, height, weight and body fat you enter in the target calculator.
-- **Nutrition-label photos.** The camera scans barcodes and photographs nutrition labels. A label photo is read on the phone, with Apple Intelligence where the iPhone has it, and is never uploaded.
+- **Nutrition-label photos.** The camera scans barcodes and photographs nutrition labels. A label photo is read on the phone, with Apple Intelligence where the iPhone has it, and is never uploaded. A photo or PDF of a meal plan, and a photo of a recipe, are read on the phone the same way and never uploaded.
 - **Meal names written for you.** Apple Intelligence names meals on the phone.
 - **Plans written by Apple Intelligence.** When you don't use Claude, or Claude can't be reached, Apple Intelligence plans the day on the phone, and nothing is sent. On an iPhone without Apple Intelligence, plans are built on the phone from your own foods and Residual's food library.
 - **Your age check and agreement record.** Described [above](#age-check-and-your-agreement).
@@ -81,7 +81,11 @@ When you search for a food or scan a barcode, the search text or barcode number 
 
 Nothing else is sent with these requests.
 
-Residual keeps the last 12 plan requests and their answers on your iPhone, whichever planner wrote them. They never leave it unless you choose More → AI planning → Share recent plan requests and send the file yourself, to us or anyone else. If you send it to us, we keep it like a support email.
+Residual keeps the last 12 plan requests and their answers on your iPhone, whichever planner wrote them. They never leave it unless you choose More → AI planning → Share Recent Plan Requests and send the file yourself, to us or anyone else. If you send it to us, we keep it like a support email.
+
+## Importing a recipe from a link
+
+When you import a recipe from a link, your iPhone fetches that page from its website. Nothing is sent to us or to Claude: the app reads the recipe's ingredients from the page on your iPhone. The website sees your IP address and the standard header every app's web requests carry, as it would if you opened the page in a browser. No cookies are kept between imports.
 
 ## The newsletter and product updates, only if you sign up
 
@@ -101,7 +105,7 @@ When you share a food or meal with someone, the shared copy travels inside the f
 
 ## Subscriptions
 
-Residual Plus, the subscription that includes everything in the app, is bought, managed and cancelled through Apple. Apple handles the payment. We only see whether your subscription is active; we never see your payment details. When a subscription or free trial ends, the app locks until you subscribe again, but the lock screen's … menu still lets you export your data (Export my data) and restore purchases.
+Residual Plus, the subscription that includes everything in the app, is bought, managed and cancelled through Apple. Apple handles the payment. We only see whether your subscription is active; we never see your payment details. When a subscription or free trial ends, the app locks until you subscribe again, but the lock screen's … menu still lets you export your data (Export My Data) and restore purchases.
 
 ## Checking for updates
 
@@ -116,6 +120,7 @@ This website is hosted on Cloudflare, which sees visitors' IP addresses like any
 - **Apple**: the age check (Declared Age Range), iCloud sync (your private iCloud database), the Foundation Models framework and App Attest that carry plan requests, and subscriptions through the App Store.
 - **Anthropic**: plan requests and food suggestions, only when you've allowed Claude (More → AI planning).
 - **USDA FoodData Central**: food search text, barcode numbers, the names of foods being matched, and USDA food numbers.
+- **A recipe's website**: a request for that one page, only when you import a recipe from its link.
 - **Loops**: your email address, where you signed up and which emails you chose, only if you sign up for the newsletter or product updates.
 - **Cloudflare**: hosts this website, the newsletter sign-up and the file the app reads to check for updates.
 
@@ -126,7 +131,7 @@ We choose providers whose terms limit their use of your data to providing their 
 - **App data** stays on your iPhone and in your iCloud until you delete it. Delete individual items in the app. Delete the app to remove its data from the phone. To remove the iCloud copy, open Settings → your name → iCloud → Manage Storage (or Apps Using iCloud) → Residual.
 - **Your email address for the newsletter and product updates** is kept until you unsubscribe or ask us to delete it.
 - **Support emails** are kept for up to 2 years so we can follow up, then deleted. Ask and we'll delete yours sooner.
-- **Plan requests and food suggestions** are kept by Anthropic as its privacy policy describes. We don't keep a copy unless you send us one. Your iPhone keeps the last 12 plan requests and the answers that came back, so you can share them if a plan went wrong. They stay out of your backups, and More → AI planning → Delete recent plan requests removes them.
+- **Plan requests and food suggestions** are kept by Anthropic as its privacy policy describes. We don't keep a copy unless you send us one. Your iPhone keeps the last 12 plan requests and the answers that came back, so you can share them if a plan went wrong. They stay out of your backups, and More → AI planning → Delete Recent Plan Requests removes them, and so does turning off Plan with Claude.
 
 ## Withdrawing consent and asking us to delete
 

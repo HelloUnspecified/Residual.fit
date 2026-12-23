@@ -3,7 +3,7 @@ title: Keep a food out of your plans
 description: Add allergies and foods you don’t eat to Foods to avoid, and Residual leaves them out of every plan, suggestion and fix. Matching is by name.
 lead: Foods to avoid is a list of what you never want planned, an allergy or something you don’t eat. Plans, suggestions and fixes all leave out anything on it.
 order: 6
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -27,15 +27,17 @@ Under Common allergies, one tap adds an allergen as an allergy: Peanuts, Tree nu
 
 Residual matches by the food's name, word by word. A word covers every food with it in the name, so "almonds" covers almond butter too, and it never catches a word that only contains it: almond doesn't rule out salmon.
 
-An allergen family knows a few things that only look like members. Dairy doesn't rule out peanut butter, almond milk or coconut milk, for example.
+An allergen family knows a few things that only look like members. Dairy doesn't rule out peanut butter, butter beans, almond milk or plant yogurts, for example. Goat's and sheep's milk are dairy.
+
+Your own recipes and saved meals are checked by what's in them. Avoid peanuts, and a "Satay sauce" recipe made with peanut butter is left out too, whatever it's called.
 
 > [!NOTE] Check the label
 >
-> Residual can only see a food's name, not every ingredient in it. A sauce or a packaged food can hold something the name doesn't mention. Always check the label, especially for an allergy.
+> For any other food, Residual can only see its name, not every ingredient in it. A sauce or a packaged food can hold something the name doesn't mention. Always check the label, especially for an allergy.
 
 ## What it keeps out
 
-Every planner is told the list: Claude, Apple Intelligence, and the plans built from your own foods. Whatever comes back is checked against it before you see it, and a food on the list is left out. The same check runs on Suggest a fix, and on **Suggest from my pantry** when you add a food in [Close the residual](/help/closing-the-residual/close-the-residual/).
+Every planner is told the list: Claude, Apple Intelligence, and the plans built from your own foods. Whatever comes back is checked against it before you see it, and a food on the list is left out. The same check runs on Suggest a fix, and on **Suggest from My Pantry** when you add a food in [Close the residual](/help/closing-the-residual/close-the-residual/).
 
 The list doesn't touch what's already there. A meal you planned or logged by hand keeps its foods, and you can still add any food to a meal yourself.
 

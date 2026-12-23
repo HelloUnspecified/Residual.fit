@@ -36,7 +36,7 @@ Previous and next, the topic list, the sitemap's date and the structured data al
 | --- | --- |
 | `1.` `2.` `3.` | Numbered steps. Every ordered list in an article is drawn as steps, so use one only for steps done in order. |
 | `` `More → Daily targets` `` | A place in the app, drawn as a path. Backticks mean "in the app" and nothing else. `->` works for `→`. |
-| `` `+` `` or `` `…` `` | A single control drawn as a chip: the `+` at the bottom of Today, the `…` menu on a card or screen. |
+| `` `•••` `` or `` `×` `` | A single control drawn as a chip: the `•••` at the bottom of Today or at the top of a sheet. |
 | `**Apply**` | A button or label the reader taps or reads on screen. |
 | `> [!NOTE] Title`, then a line with just `>`, then the text | A callout card with a title. A plain `>` quote is a callout without one. |
 | `> [!OFF] Title` (same shape) | The amber callout. Only for "the day is off": amber means that on Today, nowhere else. |
@@ -49,7 +49,7 @@ A screenshot names a capture in `src/assets/shots/` without `-light.png` or `-da
 
 ## The facts
 
-Every label, button, menu path, message and number in an article is checked against the app's source at the version the article describes (the app's own repo, read-only, at the tag for that version), and quoted exactly as it appears there: "Calculate from your body", not "Calculate from my body". If it can't be confirmed, leave it out. When the app changes a label, the article changes with it and its `updated` moves.
+Every label, button, menu path, message and number in an article is checked against the app's source at the version the article describes (the app's own repo, read-only, at the tag for that version), and quoted exactly as it appears there: "Calculate from Your Body", not "Calculate from your body". If it can't be confirmed, leave it out. When the app changes a label, the article changes with it and its `updated` moves.
 
 ## The version
 
@@ -63,8 +63,8 @@ Every behaviour is explained in one article; the others link to it. Before expla
 
 Use the app's words, and the same word for the same thing in every article:
 
-- **saved meal** in your own sentences; quote the app's own labels exactly where they say favorite (**Save as favorite**, **Remove favorite**, "Favorite meals"). A single food you save is a favorite food.
-- **range** for the ± around a target. "band" only inside a quote of the app ("Off plan · past a band of the day", the practice day's "green band").
+- **saved meal** in your own sentences; quote the app's own labels exactly where they say favorite (**Save as Favorite**, **Remove Favorite**, "Favorite meals"). A single food you save is a favorite food.
+- **range** for the ± around a target. "band" only inside a quote of the app (the practice day's "green band").
 - **AI estimate** for a food a planner guessed; **match** for linking it to a real food.
 - **Close the residual** for the button and the review; "close the residual" as a verb in a sentence.
 - **Floats** for the switch; "floating" for a target that has it on.

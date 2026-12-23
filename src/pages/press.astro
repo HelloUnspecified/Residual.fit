@@ -19,7 +19,7 @@ const price = site.plans.map((p) => `${money(p.price)} ${p.per}`).join(', ');
 const oneLine =
   'Residual is a macro meal planner and tracker for iPhone. It plans your day, tracks you against it, and re-sizes the meals ahead when real food doesn’t match.';
 const short =
-  'Most macro apps record what you ate and show you what’s left. Residual starts with a plan for the day. When lunch runs over, a solver re-sizes the meals still ahead by the smallest change that lands the day in range. You do the eating. Residual does the math.';
+  'Most macro apps record what you ate and show you what’s left. Residual starts with a plan for the day. When lunch runs over, a solver re-sizes the meals still ahead so the day lands in range, as close to your targets as it can. You do the eating. Residual does the math.';
 
 const facts: [string, string][] = [
   ['App name', `${site.name} (on the App Store: Residual: AI Macro Planner)`],
@@ -49,14 +49,13 @@ const shots = [
 ];
 
 const files = [
-  { href: '/press/residual-press-kit.zip', label: 'Everything, as one zip', note: 'About 4 MB' },
+  { href: '/press/residual-press-kit.zip', label: 'Everything, as one zip', note: 'About 3 MB' },
   { href: '/press/residual-icon-light.png', label: 'App icon, light', note: '1024 × 1024 PNG' },
   { href: '/press/residual-icon-dark.png', label: 'App icon, dark', note: '1024 × 1024 PNG' },
   { href: '/press/residual-icon-tinted.png', label: 'App icon, tinted', note: '1024 × 1024 PNG' },
   { href: '/press/residual-mark.svg', label: 'The ring mark', note: 'SVG' },
   { href: '/press/clark-sell.jpg', label: `${site.developer}, portrait`, note: '1500 × 2000 JPEG' },
   { href: '/press/clark-sell-square.jpg', label: `${site.developer}, square`, note: '1200 × 1200 JPEG' },
-  { href: '/press/residual-widget-lockscreen-light.png', label: 'Lock Screen widgets', note: 'PNG, also in dark in the zip' },
 ];
 
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -91,7 +90,7 @@ const contact = {
     <h2>What’s different</h2>
     <ul class="points">
       <li><strong>It plans first.</strong> The day starts as a plan built from foods you already eat, not a blank log.</li>
-      <li><strong>It fixes the day.</strong> Go off plan and the meals ahead re-size by the smallest change that still lands your ranges. If your ranges can’t be met, Residual tells you.</li>
+      <li><strong>It fixes the day.</strong> Go off plan and the meals ahead re-size to land in your ranges, then as close to your numbers as they can. If your ranges can’t be met, Residual tells you.</li>
       <li><strong>It’s private by default.</strong> No account, no tracking, no ads. Data stays on your iPhone and in your iCloud; Claude is only used if you allow it.</li>
       <li><strong>It’s an iPhone app first.</strong> Six widgets (Landing, Clock, Next Up, Eaten, Left, Plan), barcode and Nutrition Facts label scanning, and offline planning.</li>
     </ul>

@@ -24,7 +24,7 @@ Then you eat, and log it. When you eat a meal as planned, one swipe logs it. Whe
 
 Then real life happens. Lunch ran over, or you skipped the rice. The gap between where the day now lands and your targets is the residual. Close it, and the meals you haven't eaten keep their foods and get a little bigger or smaller. Nothing moves until you apply it. See [Close the residual](/help/closing-the-residual/close-the-residual/).
 
-![Residual's Today screen. Breakfast is logged at 465 kcal and the ring reads 465 of 2,100 kcal. The bars show protein, carbs and fat heading for their targets. The sentence under them reads Lands in range. Three meals ahead, sized to fit. The button at the bottom reads Log lunch.](shot:01-today "Today: what you've eaten, where the day will land, and the next thing to do.")
+![Residual's Today screen. Breakfast is logged at 489 kcal and the ring reads 489 of 2,100 kcal. The bars show protein, carbs and fat heading for their targets. The sentence under them reads Lands in range. Three meals ahead, sized to fit. The button at the bottom reads Log Lunch.](shot:01-today "Today: what you've eaten, where the day will land, and the next thing to do.")
 
 ## Where AI fits
 
@@ -38,4 +38,4 @@ It doesn't import from other trackers, and there is no dashboard for a coach to 
 
 > [!NOTE] Not medical advice
 >
-> Residual is a tool for hitting numbers you choose. It doesn't know your medical history or allergies. Talk to a doctor or registered dietitian before changing how you eat.
+> Residual is a tool for hitting numbers you choose. It doesn't know your medical history, and Foods to avoid can't see every ingredient in a dish. Talk to a doctor or registered dietitian before changing how you eat.

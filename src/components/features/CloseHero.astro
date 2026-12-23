@@ -5,27 +5,27 @@ import { site } from '../../site';
 import '../../styles/today.css';
 
 // The screenshot day from the app (2,100 kcal, 150 P, 220 C, 70 F with fat floating): breakfast and a lunch that
-// ran over are logged, the snack and dinner are still planned. Every number here, including the result of Close
-// the residual, is the app's own, read off its captures (scripts/screenshots/capture.sh: 03a-drift, 03b-review,
-// 03c-after), so this fragment shows what the app really does on that day. The home page's LiveSolve is the one
-// that computes in the browser.
-const target = 2100, tol = 100;
-const eaten = 1264, landsBefore = 2275, landsAfter = 2200;
-const before = { p: 157, c: 238, f: 77 }, after = { p: 155, c: 236, f: 71 }, logged = { p: 91, c: 144, f: 36 };
+// ran over are logged, the snack and dinner are still planned. The day before is read off the app's capture of it
+// (scripts/screenshots/capture.sh: 03a-drift); the amounts and totals after Close the residual are what the app's
+// own solver returns for that day at 1.2.0 (MacroSolver at 7df1d6d), so this fragment shows what the app
+// really does. The home page's LiveSolve is the one that computes in the browser.
+const target = 2100, tol = 50;
+const eaten = 1288, landsBefore = 2300, landsAfter = 2104;
+const before = { p: 157, c: 241, f: 78 }, after = { p: 149, c: 222, f: 69 }, logged = { p: 92, c: 146, f: 37 };
 const targets = { p: [150, 10], c: [220, 25], f: [70, 15] };
 const meals = [
-  { name: 'Snack', macros: '20P · 38C · 11F', kcal: 333, time: '3:30 PM', after: { macros: '19P · 35C · 9F', kcal: 295 } },
-  { name: 'Dinner', macros: '46P · 56C · 30F', kcal: 678, time: '6:30 PM', after: { macros: '44P · 56C · 26F', kcal: 641 } },
+  { name: 'Snack', macros: '20P · 38C · 11F', kcal: 333, time: '3:30 PM', after: { macros: '20P · 32C · 9F', kcal: 285 } },
+  { name: 'Dinner', macros: '46P · 56C · 30F', kcal: 678, time: '6:30 PM', after: { macros: '37P · 43C · 23F', kcal: 531 } },
 ];
 const changes = [
-  { meal: 'Snack', foods: [{ name: 'Apple, Fuji', from: 180, to: 170 }, { name: 'Peanut butter', from: 20, to: 15 }] },
-  { meal: 'Dinner', foods: [{ name: 'Salmon, baked', from: 170, to: 165 }, { name: 'Olive oil', from: 8, to: 5 }] },
+  { meal: 'Snack', foods: [{ name: 'Apple, Fuji', from: 180, to: 145 }, { name: 'Peanut butter', from: 20, to: 15 }, { name: 'Greek yogurt, nonfat', from: 150, to: 160 }] },
+  { meal: 'Dinner', foods: [{ name: 'Salmon, baked', from: 170, to: 140 }, { name: 'Sweet potato, baked', from: 220, to: 160 }, { name: 'Broccoli, steamed', from: 150, to: 140 }, { name: 'Olive oil', from: 8, to: 5 }] },
 ];
 const lands = [
-  { label: 'Calories', value: '2,200 / 2,100' },
-  { label: 'Protein', value: '155 g / 150 g' },
-  { label: 'Carbs', value: '236 g / 220 g' },
-  { label: 'Fat', value: '71 g · floats', floats: true },
+  { label: 'Calories', value: '2,104 / 2,100' },
+  { label: 'Protein', value: '149 g / 150 g' },
+  { label: 'Carbs', value: '222 g / 220 g' },
+  { label: 'Fat', value: '69 g · floats', floats: true },
 ];
 const fmt = (n: number) => n.toLocaleString('en-US');
 const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol: targets[k][1], planned, eaten: logged[k] });
@@ -34,7 +34,7 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
   <div class="frame hero__grid">
     <div class="hero__copy">
       <h1 id="hero-title" class="display" data-rise style="--i:0">Off plan? Close the residual.</h1>
-      <p class="lead" data-rise style="--i:1">Real food is never exact. When lunch runs over, Residual re-sizes the meals still ahead by the smallest change that lands your day. Press the button and see.</p>
+      <p class="lead" data-rise style="--i:1">Real food is never exact. When lunch runs over, Residual re-sizes the meals still ahead so the day lands in range, as close to your numbers as it can get. Press the button and see.</p>
       <div class="hero__actions" data-rise style="--i:2">
         <a class="button" href={site.appStoreUrl}>Try it free for {site.trialDays} days</a>
         <a class="link" href="#plan">See what else it does</a>
@@ -55,19 +55,19 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
           </div>
         </div>
 
-        <p class="verdict" data-tone="warn"><strong data-lead>Calories over 175.</strong> <span data-detail>Two meals ahead can absorb it.</span></p>
+        <p class="verdict" data-tone="warn"><strong data-lead>Calories over 200.</strong> <span data-detail>Two meals ahead can absorb it.</span></p>
 
         <h2 class="today__kicker">Your day</h2>
         <ul class="today__rows">
           <li class="row">
             <span class="row__mark"></span>
-            <div class="row__line"><strong>Breakfast</strong><span class="nums">465 kcal</span></div>
-            <div class="row__line row__sub nums"><span>33P · 56C · 12F</span><span>7:30 AM</span></div>
+            <div class="row__line"><strong>Breakfast</strong><span class="nums">489 kcal</span></div>
+            <div class="row__line row__sub nums"><span>33P · 59C · 13F</span><span>7:30 AM</span></div>
           </li>
           <li class="row row--diverged">
             <span class="row__mark"></span>
             <div class="row__line"><strong>Lunch</strong><span class="nums">799 kcal</span></div>
-            <div class="row__line row__sub nums"><span>58P · 88C · 24F</span><span class="chip">Off plan · +237 kcal</span></div>
+            <div class="row__line row__sub nums"><span>58P · 88C · 24F</span><span class="chip">Off plan · +212 kcal</span></div>
           </li>
           {meals.map((f) => (
             <li class="row row--ahead" data-meal={f.name} data-after={JSON.stringify(f.after)}>
@@ -80,7 +80,7 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
 
         <div class="today__action">
           <button type="button" class="pill" data-pill data-tone="warn" aria-haspopup="dialog">
-            <span class="pill__title" data-pill-title>Close the residual</span>
+            <span class="pill__title" data-pill-title>Close the Residual</span>
             <span class="pill__detail" data-pill-detail>Re-size the 2 meals ahead</span>
           </button>
         </div>
@@ -96,12 +96,12 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
               {lands.map((l) => <li class:list={{ 'is-float': l.floats }}><span>{l.label}</span><span>{l.value}</span></li>)}
             </ul>
           </div>
-          <p class="sheet__note">Tap a food to keep it or set its amount, or add one to a meal to see where the day lands with it. The rest re-sizes around it. Nothing changes until you apply.</p>
+          <p class="sheet__note">Tap a food to keep it, set its amount, swap it or remove it, or add one to a meal to see where the day lands with it. The rest re-sizes around it. Nothing changes until you apply.</p>
           {changes.map((c) => (
             <div class="sheet__group">
               <h3>{c.meal}</h3>
               <ul class="nums">
-                {c.foods.map((f) => <li><span>{f.name}</span><span>{f.from} → {f.to} g</span><span class="cut">−{f.from - f.to}</span></li>)}
+                {c.foods.map((f) => <li><span>{f.name}</span><span>{f.from} → {f.to} g</span><span class:list={['by', { 'by--more': f.to > f.from }]}>{f.to > f.from ? '+' : '−'}{Math.abs(f.to - f.from)}</span></li>)}
               </ul>
             </div>
           ))}
@@ -122,10 +122,10 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
   const root = document.querySelector<HTMLElement>('[data-closehero]');
   const stage = root?.closest<HTMLElement>('.hero__stage');
   if (root && stage) {
-    const target = 2100, tol = 100, eaten = 1264;
+    const target = 2100, tol = 50, eaten = 1288;
     const targets = { p: [150, 10], c: [220, 25], f: [70, 15] } as const;
-    const logged = { p: 91, c: 144, f: 36 };
-    const days = { before: { lands: 2275, p: 157, c: 238, f: 77 }, after: { lands: 2200, p: 155, c: 236, f: 71 } };
+    const logged = { p: 92, c: 146, f: 37 };
+    const days = { before: { lands: 2300, p: 157, c: 241, f: 78 }, after: { lands: 2104, p: 149, c: 222, f: 69 } };
     const sheet = root.querySelector<HTMLElement>('[data-sheet]')!;
     const again = stage.querySelector<HTMLElement>('[data-again]')!;
     const pill = root.querySelector<HTMLButtonElement>('[data-pill]')!;
@@ -142,7 +142,7 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
         setBar(el, { target: targets[k][0], tol: targets[k][1], planned: d[k], eaten: logged[k], off: outside ? 'warn' : undefined });
       }
       root.querySelector<HTMLElement>('.verdict')!.dataset.tone = state === 'after' ? 'good' : 'warn';
-      root.querySelector('[data-lead]')!.textContent = state === 'after' ? 'Lands in range.' : 'Calories over 175.';
+      root.querySelector('[data-lead]')!.textContent = state === 'after' ? 'Lands in range.' : 'Calories over 200.';
       root.querySelector('[data-detail]')!.textContent = state === 'after' ? 'Two meals ahead, sized to fit.' : 'Two meals ahead can absorb it.';
       for (const r of rows) {
         const k = r.li.querySelector<HTMLElement>('[data-kcal]')!;
@@ -151,7 +151,7 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
       }
       pill.dataset.tone = state === 'after' ? 'key' : 'warn';
       pill.disabled = state === 'after';
-      root.querySelector('[data-pill-title]')!.textContent = state === 'after' ? 'Log snack' : 'Close the residual';
+      root.querySelector('[data-pill-title]')!.textContent = state === 'after' ? 'Log Snack' : 'Close the Residual';
       root.querySelector<HTMLElement>('[data-pill-detail]')!.hidden = state === 'after';
       again.hidden = state !== 'after';
     };
@@ -195,7 +195,8 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
   [data-ui] .sheet__group ul { background: var(--bg); border-radius: 16px; padding-inline: 16px; }
   [data-ui] .sheet__group li { display: grid; grid-template-columns: 1fr auto 2.4rem; gap: 10px; padding: 9px 0; font-size: 15px; }
   [data-ui] .sheet__group li + li { border-top: 1px solid var(--separator); }
-  [data-ui] .sheet__group .cut { color: var(--red); font-weight: 600; text-align: right; }
+  [data-ui] .sheet__group .by { color: var(--red); font-weight: 600; text-align: right; }
+  [data-ui] .sheet__group .by--more { color: var(--key); }
   [data-ui] .sheet__apply { margin-top: 14px; }
 
   @media (max-width: 64em) {

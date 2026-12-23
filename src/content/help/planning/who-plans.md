@@ -2,8 +2,8 @@
 title: "Choose who plans: Claude, Apple Intelligence or your own foods"
 description: Turn planning with Claude on or off, see what each request sends, what each plan’s label means, and the plan requests Residual keeps on your iPhone.
 lead: Three planners can write a day in Residual. Claude, from Anthropic, writes it if you allow it. Otherwise Apple Intelligence plans on your iPhone, or Residual builds the day from your own foods. Every plan says which one wrote it, and the solver sizes the portions either way.
-order: 2
-updated: 13 November 2026
+order: 3
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -60,8 +60,9 @@ Re-sizing the day is never AI. It's plain arithmetic: the same day in gives the 
 
 Residual keeps the last 12 plan requests it sent and the answers it got, on your iPhone. They're there so that if a plan was poor, you can show us what happened. Nothing is sent unless you share it, and they stay out of your backups.
 
-- **Share recent plan requests** opens the share sheet, so you can send them to support.
-- **Delete recent plan requests** asks "Delete the plan requests kept on this iPhone?". Tap **Delete** to remove them.
+- **Share Recent Plan Requests** opens the share sheet, so you can send them to support.
+- Turning off **Plan with Claude** deletes them too.
+- **Delete Recent Plan Requests** asks "Delete the plan requests kept on this iPhone?". Tap **Delete** to remove them.
 
 Before your first plan, the section reads "No plans yet."
 

@@ -4,7 +4,7 @@ description: Set calories, protein, carbs and fat in Residual, each with a range
 lead: Your targets are four numbers, each with a range. Residual plans and re-sizes every day to land inside them, in the order you choose. Set them once; they change rarely.
 summary: Calories, protein, carbs and fat, each with a range.
 order: 1
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -46,11 +46,11 @@ At least one target has to stay fixed, so the last row that doesn't float can't 
 
 ## Work them out from your body
 
-No numbers from a coach or dietitian? Tap **Calculate from your body**. The calorie calculator works out calories and macros from your age, height, weight, activity and goal. Tap **Use these numbers** to fill in your targets, or **Cancel** to leave them as they were.
+No numbers from a coach or dietitian? Tap **Calculate from Your Body**. The calorie calculator works out calories and macros from your age, height, weight, activity and goal. Tap **Use These Numbers** to fill in your targets, or **Cancel** to leave them as they were.
 
 ## How portions round
 
-Under Portions, **Round portions to** sets the grid planned portions snap to: Exact, 1 g, 5 g or 10 g. It's 5 g unless you change it. A food sized by the serving always moves a whole serving at a time, whatever this is set to.
+Under Portions, **Round portions to** sets the grid planned portions snap to: Exact, 1 g, 5 g or 10 g. It's 5 g unless you change it. A food measured in servings is always planned and re-sized in whole servings, whatever this is set to.
 
 ## When a change leaves a plan off
 

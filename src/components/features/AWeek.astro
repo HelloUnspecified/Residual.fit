@@ -8,8 +8,8 @@ import Shot from '../Shot.astro';
 const csv = [
   ['Meal', 'Food', 'Eaten (g)', 'Eaten calories (kcal)', 'Planned (g)'],
   ['Lunch', 'Chicken breast, roasted', '180', '281', '150'],
-  ['Lunch', 'Brown rice, cooked', '180', '220', '180'],
-  ['Dinner', 'Salmon, baked', '', '', '165'],
+  ['Lunch', 'Brown rice, cooked', '200', '244', '200'],
+  ['Dinner', 'Salmon, baked', '', '', '170'],
 ];
 ---
 <section class="week wrap" aria-labelledby="week-title">
@@ -23,12 +23,12 @@ const csv = [
 
     <div class="stage" data-reveal>
       <p><strong>At the store,</strong> scan a barcode, or photograph the Nutrition Facts and your iPhone reads it. What you keep goes in your pantry, matched to real numbers you picked, and plans reach for it first.</p>
-      <figure class="shot"><Shot name="card-pantry" alt="Pantry foods, each marked Matched · USDA with its protein, carbs and fat per 100 g, and its In stock switch on." sizes="(min-width: 40em) 35rem, 100vw" widths={[560, 1120]} /></figure>
+      <figure class="shot"><Shot name="card-pantry" alt="Pantry foods, almonds, a Fuji apple and avocado, each marked USDA, with its calories, protein, carbs, fat and fiber per 100 g and a check that says it's in stock." sizes="(min-width: 40em) 35rem, 100vw" widths={[560, 1120]} /></figure>
     </div>
 
     <div class="stage" data-reveal>
-      <p><strong>At lunch,</strong> the amounts start from the plan. Change what was different and tap Log meal. The plan stays as it was. The drift shows beside it, and a line in amber says whether it's past a band of the day.</p>
-      <figure class="shot"><Shot name="card-log" alt="Lunch in Log mode: a table of plan, ate and drift. Calories 562 planned, 609 eaten, plus 47. Protein 54, 63, plus 9. In amber: Off plan, inside the day's bands." sizes="(min-width: 40em) 35rem, 100vw" widths={[560, 1120]} /></figure>
+      <p><strong>At lunch,</strong> the amounts start from the plan. Change what was different and tap Log Meal. The plan stays as it was. The drift shows beside it, and a number turns amber when it's past that target's range for the day.</p>
+      <figure class="shot"><Shot name="card-log" alt="Lunch in Log mode, headed Off Plan in amber: a table of plan, ate and drift. Calories 587 planned, 633 eaten, plus 46. Protein 55 g, 64 g, plus 9." sizes="(min-width: 40em) 35rem, 100vw" widths={[560, 1120]} /></figure>
     </div>
 
     <div class="stage" data-reveal>
