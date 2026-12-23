@@ -4,7 +4,7 @@ title: Privacy
 metaTitle: Privacy policy
 description: What Residual stores, what leaves your phone, who receives it and why, and how to delete it.
 lead: Residual keeps your food and your targets on your iPhone and in your own iCloud. There is no account, no sign-in and no tracking. This page lists everything that leaves your phone, who receives it, and how to delete it.
-updated: 13 November 2026
+updated: 19 December 2026
 ---
 
 Using Residual is also governed by our [Terms of Use](/terms/).
@@ -83,6 +83,10 @@ Nothing else is sent with these requests.
 
 Residual keeps the last 12 plan requests and their answers on your iPhone, whichever planner wrote them. They never leave it unless you choose More → AI planning → Share recent plan requests and send the file yourself, to us or anyone else. If you send it to us, we keep it like a support email.
 
+## Importing a recipe from a link
+
+When you import a recipe from a link, your iPhone fetches that page from its website. Nothing is sent to us or to Claude: the app reads the recipe's ingredients from the page on your iPhone. The website sees your IP address and the standard header every app's web requests carry, as it would if you opened the page in a browser. No cookies are kept between imports.
+
 ## The newsletter and product updates, only if you sign up
 
 We send two kinds of email: the Residual newsletter, and product updates about what's new in the app. Signing up in the app (More → Newsletter & updates) adds you to both. Signing up at the bottom of this website adds you to the newsletter.
@@ -116,6 +120,7 @@ This website is hosted on Cloudflare, which sees visitors' IP addresses like any
 - **Apple**: the age check (Declared Age Range), iCloud sync (your private iCloud database), the Foundation Models framework and App Attest that carry plan requests, and subscriptions through the App Store.
 - **Anthropic**: plan requests and food suggestions, only when you've allowed Claude (More → AI planning).
 - **USDA FoodData Central**: food search text, barcode numbers, the names of foods being matched, and USDA food numbers.
+- **A recipe's website**: a request for that one page, only when you import a recipe from its link.
 - **Loops**: your email address, where you signed up and which emails you chose, only if you sign up for the newsletter or product updates.
 - **Cloudflare**: hosts this website, the newsletter sign-up and the file the app reads to check for updates.
 
