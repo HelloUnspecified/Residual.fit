@@ -29,6 +29,8 @@ export const site = {
   appStoreLive: appStoreId !== '',
   appStoreUrl: appStoreId ? `https://apps.apple.com/app/id${appStoreId}` : 'https://apps.apple.com/app/residual/id0000000000',
   supportEmail: 'support@residual.fit',
+  // Where writers reach Clark: the press page's contact (an alias of the same inbox).
+  pressEmail: 'press@residual.fit',
   minimumOS: 'iOS 27',
   // Residual Plus starts with a free trial this long (App Store Connect → the subscription's introductory offer).
   trialDays: 14,

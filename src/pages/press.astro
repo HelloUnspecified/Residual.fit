@@ -1,0 +1,167 @@
+---
+// The press kit (RES-77): what writers need before they cover Residual, on one page. The copy comes from the
+// press page copy doc Clark wrote; the facts that change (price, trial, version, minimum iOS, the store link)
+// are read from src/site.ts and public/app/ios.json, so they can't drift from the rest of the site. The files
+// under public/press/ are the downloads, and residual-press-kit.zip holds all of them with a README.
+// Clark's answers on RES-77 (2026-12-18) settled the rest: press@ is an alias, reviewers get TestFlight, the
+// bio names his roles and town and tells the health story he tells on the home page, and the quote is his own.
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import Shot from '../components/Shot.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/founder.webp';
+import ios from '../../public/app/ios.json';
+import { site } from '../site';
+
+const money = (n: number) => `$${n.toFixed(2)}`;
+const price = site.plans.map((p) => `${money(p.price)} ${p.per}`).join(', ');
+
+const oneLine =
+  'Residual is a macro meal planner and tracker for iPhone. It plans your day, tracks you against it, and re-sizes the meals ahead when real food doesn’t match.';
+const short =
+  'Most macro apps record what you ate and show you what’s left. Residual starts with a plan for the day. When lunch runs over, a solver re-sizes the meals still ahead by the smallest change that lands the day in range. You do the eating. Residual does the math.';
+
+const facts: [string, string][] = [
+  ['App name', `${site.name} (on the App Store: Residual: AI Macro Planner)`],
+  ['Maker', `${site.developer}, ${site.publisher}`],
+  ['Released', 'November 9, 2026'],
+  ['Current version', ios.latest],
+  ['Category', 'Health & Fitness'],
+  ['Platform', `iPhone, ${site.minimumOS} or later`],
+  ['Price', `Residual Plus: ${price}`],
+  ['Free trial', `${site.trialDays} days on every plan`],
+  ['Free tier', 'None. No ads, no sponsored foods, no data sold'],
+  ['Account', 'None needed'],
+  ['Where data lives', 'On the iPhone and in the person’s own private iCloud'],
+  ['AI', 'Claude, from Anthropic, drafts plans if the person allows it; Apple Intelligence otherwise. The solver itself is deterministic math'],
+  ['Food data', 'USDA FoodData Central, barcode scanning and on-device Nutrition Facts label reading'],
+  ['Offline', 'Planning, logging and solving all work offline'],
+  ['Export', 'CSV'],
+  ['Age', '18+'],
+];
+
+const shots = [
+  { name: '01-today', alt: 'Today in Residual: the day’s ring and the meals planned for it', label: 'Today' },
+  { name: '03a-drift', alt: 'Lunch ran over, and the meals ahead re-size so the day still lands', label: 'The day re-sized' },
+  { name: '04-log', alt: 'Logging what was actually eaten, starting from the planned amounts', label: 'Logging' },
+  { name: '02b-proposal', alt: 'A drafted plan for the day, ready to review', label: 'A drafted plan' },
+  { name: '05-targets', alt: 'Targets for calories, protein, carbs and fat, each with a range', label: 'Targets' },
+];
+
+const files = [
+  { href: '/press/residual-press-kit.zip', label: 'Everything, as one zip', note: 'About 4 MB' },
+  { href: '/press/residual-icon-light.png', label: 'App icon, light', note: '1024 × 1024 PNG' },
+  { href: '/press/residual-icon-dark.png', label: 'App icon, dark', note: '1024 × 1024 PNG' },
+  { href: '/press/residual-icon-tinted.png', label: 'App icon, tinted', note: '1024 × 1024 PNG' },
+  { href: '/press/residual-mark.svg', label: 'The ring mark', note: 'SVG' },
+  { href: '/press/clark-sell.jpg', label: `${site.developer}, portrait`, note: '1500 × 2000 JPEG' },
+  { href: '/press/clark-sell-square.jpg', label: `${site.developer}, square`, note: '1200 × 1200 JPEG' },
+  { href: '/press/residual-widget-lockscreen-light.png', label: 'Lock Screen widgets', note: 'PNG, also in dark in the zip' },
+];
+
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const contact = {
+  '@type': 'ContactPoint',
+  '@id': `${url}#press`,
+  contactType: 'press',
+  email: site.pressEmail,
+  availableLanguage: 'en',
+  url,
+};
+---
+<Layout title="Press kit" description={`Facts, copy, the app icon and real screenshots for writing about Residual, the iPhone macro planner and tracker, and how to ask for a review copy.`} schema={[contact]} plain>
+  <article class="doc wrap press">
+    <h1 class="head">Residual press kit</h1>
+    <p class="lead">Everything you need to write about Residual: what it is, the facts, images to use, and how to get a copy to review.</p>
+
+    <h2>One line</h2>
+    <p class="copy">{oneLine}</p>
+
+    <h2>Short description</h2>
+    <p class="copy">{short}</p>
+
+    <h2>Long description</h2>
+    <div class="copy">
+      <p>Residual is a macro meal planner and tracker for iPhone, built by one developer, {site.developer}, and released on the App Store on November 9, 2026.</p>
+      <p>You set your targets as ranges. Residual drafts the day’s meals from your own pantry: Claude, from Anthropic, writes the plan if you allow it, and Apple Intelligence on your iPhone does it if you don’t. You log what you actually ate, starting from the planned amounts. When the day drifts, Residual closes the residual: a deterministic solver re-sizes the meals ahead so the day still lands, and nothing moves until you say so.</p>
+      <p>There is no account. Your data lives on your iPhone and in your own iCloud. Planning, logging and solving all work offline, and six widgets put the day on your Home Screen and Lock Screen.</p>
+      <p>Residual is new, and it isn’t everything to everyone. It’s for people who already track macros and are tired of a tracker that only keeps score.</p>
+    </div>
+
+    <h2>What’s different</h2>
+    <ul class="points">
+      <li><strong>It plans first.</strong> The day starts as a plan built from foods you already eat, not a blank log.</li>
+      <li><strong>It fixes the day.</strong> Go off plan and the meals ahead re-size by the smallest change that still lands your ranges. If your ranges can’t be met, Residual tells you.</li>
+      <li><strong>It’s private by default.</strong> No account, no tracking, no ads. Data stays on your iPhone and in your iCloud; Claude is only used if you allow it.</li>
+      <li><strong>It’s an iPhone app first.</strong> Six widgets (Landing, Clock, Next Up, Eaten, Left, Plan), barcode and Nutrition Facts label scanning, and offline planning.</li>
+    </ul>
+
+    <h2>What it doesn’t do yet</h2>
+    <ul class="points">
+      <li>Apple Health support is coming in a later version.</li>
+      <li>iPhone only: there’s no Android app, and one isn’t on the near-term roadmap.</li>
+      <li>It doesn’t adjust your targets from your weight trend.</li>
+      <li>Food search uses USDA FoodData Central and barcodes, not every food database.</li>
+    </ul>
+    <p>What’s in each version is in the <a href={`/releases/${ios.latest}/`}>{ios.latest} release notes</a>, and what’s next is on the <a href="/roadmap/">roadmap</a>. For how it compares with MacroFactor, Cronometer, MyFitnessPal and Eat This Much, see the <a href="/compare/">compare pages</a>.</p>
+
+    <h2>Facts at a glance</h2>
+    <dl class="facts">
+      {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+      <dt>Links</dt>
+      <dd><a href={site.appStoreUrl}>App Store</a> · <a href="/">residual.fit</a> · <a href="/help/">Help</a></dd>
+    </dl>
+
+    <h2>Founder</h2>
+    <div class="founder">
+      <Image class="founder__photo" src={portrait} alt={`${site.developer}, who made Residual`} width={480} widths={[240, 480]} sizes="8rem" loading="lazy" />
+      <div>
+        <p>{site.developer} has spent 25 years in software as an engineer, architect, developer relations lead and product manager, at Allstate, Microsoft and Telerik, before leaving to start {site.publisher}, where he did architecture consulting. In 2010, on the side, he started THAT Conference, and ran it for 15 years until it closed in 2024. He lives in Spring Grove, Illinois.</p>
+        <p>Residual started as his own problem. In 2023 he weighed 300 pounds and ended up in the ER with AFib. Changing what he ate got him part of the way, and then planning and tracking macros got hard: every tracker he tried was good at recording the day and no help planning it. So he wrote the app, planning and logging in one place, with AI to help, and had lost 52 pounds with it by November 2026. He builds Residual on his own.</p>
+        <blockquote class="quote">“You don’t need friction when you’re trying to build a habit.”<span class="small muted"> {site.developer}</span></blockquote>
+        <p class="small muted">His own telling is on the home page, under <a href="/#why">Why I built it</a>.</p>
+      </div>
+    </div>
+
+    <h2>Screenshots</h2>
+    <p>Real captures from the app, shown here in your appearance. The zip has each in light and dark at full resolution, with no device frame.</p>
+    <ul class="shots">
+      {shots.map((s) => (
+        <li>
+          <Shot name={s.name} alt={s.alt} sizes="(min-width: 46rem) 14rem, 45vw" widths={[420, 640]} />
+          <span class="small muted">{s.label} · <a href={`/press/residual-${s.name}-light.png`}>light</a> · <a href={`/press/residual-${s.name}-dark.png`}>dark</a></span>
+        </li>
+      ))}
+    </ul>
+
+    <h2>Downloads</h2>
+    <ul class="files">
+      {files.map((f) => <li><a href={f.href} download>{f.label}</a> <span class="small muted">{f.note}</span></li>)}
+    </ul>
+    <p class="small muted">You may use these to write about Residual. Please don’t alter the icon or the mark, and don’t put the captures in another app’s device frame.</p>
+
+    <h2>Review copies and contact</h2>
+    <p>Writing about Residual? Write to <a href={`mailto:${site.pressEmail}?subject=Residual%20press`}>{site.pressEmail}</a> and I’ll add you to the TestFlight beta, so you can use the app and see what’s coming next. I read every email myself.</p>
+    <p class="small muted">Residual is <a href="/health-disclaimer/">not medical advice</a>; your targets are yours to set.</p>
+  </article>
+  <Footer />
+</Layout>
+
+<style>
+  .press .copy { padding: 1rem 1.25rem; background: var(--card); border-radius: var(--radius-card); }
+  .press .copy p + p { margin-top: 0.9em; }
+  .press .points { list-style: disc; padding-left: 1.4em; }
+  .facts { display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 0.55rem 1.25rem; margin-block: 0; }
+  .facts dt { color: var(--label2); }
+  .facts dd { margin: 0; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.25rem; list-style: none; padding: 0; }
+  .shots li { display: grid; gap: 0.5rem; justify-items: start; }
+  .shots :global(img) { width: 100%; height: auto; border-radius: 1.25rem; }
+  .files { gap: 0.5rem; }
+  .founder { display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem; align-items: start; }
+  .founder :global(.founder__photo) { width: 8rem; aspect-ratio: 1; object-fit: cover; object-position: 50% 38%; border-radius: 50%; }
+  .founder > div > * + * { margin-top: 0.9em; }
+  .quote { margin-inline: 0; padding-left: 1rem; border-left: 3px solid var(--eaten); font-size: var(--step-lead); }
+  .quote span { display: block; font-size: var(--step-small); margin-top: 0.3rem; }
+  @media (max-width: 34rem) { .facts, .founder { grid-template-columns: 1fr; } .facts dd { margin-bottom: 0.4rem; } }
+</style>
