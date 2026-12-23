@@ -3,7 +3,7 @@ title: Food search, barcodes and labels
 description: What to do when Residual’s food search is offline or says the food database is busy, when a barcode isn’t found, and when a Nutrition Facts label can’t be read.
 lead: Food search looks in your own foods first, then in USDA FoodData Central. When USDA can’t answer, or a package isn’t in it, there is always another way to get the food in.
 order: 1
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 problem: true
 ---

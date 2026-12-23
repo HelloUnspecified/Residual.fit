@@ -1,9 +1,9 @@
 ---
 title: Make a recipe
 description: Turn a dish you make from weighed ingredients into one food, weigh it when it’s done, and add it to any meal by the gram.
-lead: "A recipe is a dish you make from weighed ingredients: a stew, a chopped salad, a sauce. Residual adds up what went in, and the dish becomes one food you add by the gram. The planner and Suggest a fix can reach for it like any other food."
+lead: "A recipe is a dish you make from weighed ingredients: a stew, a chopped salad, a sauce. Residual adds up what went in, and the dish becomes one food you add by the gram. The planner and Suggest a Fix can reach for it like any other food."
 order: 5
-updated: 19 December 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -13,22 +13,34 @@ A saved meal is a set of foods eaten together at fixed amounts. A recipe is one 
 
 ## Make one
 
-1. Open the **Recipes** tab and tap **Add a recipe** at the bottom.
+1. Open the **Recipes** tab and tap **Add a Recipe** at the bottom.
 2. Type a **Recipe name**. **Note (how you make it)** is optional, and so is **Where it's from**: a source and a website.
-3. Under Ingredients, tap **Add ingredient** and add each food at the weight that went in. "Weigh each as it goes in. The dish's numbers follow from these amounts."
+3. Under Ingredients, tap **Add Ingredient** and add each food at the weight that went in. "Weigh each as it goes in. The dish's numbers follow from these amounts." If a drink with alcohol comes in without it, tap **It Contains Alcohol** under it.
 4. Under The dish, enter the **Finished weight** if you cooked it. Leave it blank for something that weighs what went in, like a salad.
 5. Use the **Makes 1 serving** stepper to say how many servings the dish makes, up to 50.
-6. Tap **Done**. A recipe needs a name to be kept.
+6. Close it with the × at the top left. It saves as you go, and a recipe needs a name to be kept.
 
-## Import one from a link
+## Import one from a link or a photo
 
-1. On the **Recipes** tab, tap the arrow at the left end of **Add a recipe**, or **Import from a link** when you have no recipes yet.
-2. Paste the recipe page's link into **Recipe link** and tap **Read the recipe**. Your iPhone fetches that page from its website and reads its ingredients. Nothing is sent to Residual or to Claude.
-3. Each ingredient comes in as a row, worded as the page wrote it. Tap **Match** on each one to pick its food; the search opens on that ingredient. Swipe left on any you don't want to remove it.
-4. When the food you pick can weigh the page's amount, the amount fills in, in the page's unit. Otherwise the row says "Set the amount the recipe uses."
-5. Tap **Save** once every ingredient is matched or removed. The recipe's name, servings, who it's from and the page's link come along. The method stays on the website.
+Have the recipe on a website, in a cookbook or on a card? Residual reads its ingredients, and you match each one to a food.
 
-Nothing is matched for you. Some sites don't put their recipes in a form the app can read; add those by hand. Then weigh the finished dish, as below.
+1. On the **Recipes** tab, tap the arrow at the left end of **Add a Recipe**. With no recipes yet, tap **Import from a Link**.
+2. For a website, copy the recipe page's link, paste it into **Recipe link** and tap **Read the recipe**. For a page or a card, tap **Take a Photo of a Recipe** or **Choose from Photos**, with the ingredients in frame.
+3. Check the name and how many servings it makes.
+4. Tap **Match** on each ingredient and pick the food. Swipe left to remove one you don't want. If an amount couldn't be read, "Set the amount the recipe uses." shows under it.
+5. Tap **Save** once every ingredient is matched or removed.
+
+Nothing is matched for you. The recipe opens like any other, so you can weigh the finished dish. Only the ingredients come in; the method stays on the page, and a recipe from a link keeps its source.
+
+> [!NOTE] Where it's read
+>
+> For a link, your iPhone fetches that one page from its website. A photo is read on your iPhone and never uploaded. Nothing goes to Residual or to Claude.
+
+If it can't be read:
+
+- “That page doesn't carry a recipe the app can read. Some sites don't; you can add it by hand.” Try a photo or a screenshot of the ingredients instead.
+- “Couldn't reach that page. Check the link and your connection, then try again.”
+- “Couldn't find ingredients in that. Try a sharper photo with the ingredients in frame.”
 
 ## Weigh the finished dish
 
@@ -50,7 +62,7 @@ Under What it adds up to, the recipe shows three lines:
 
 ## Add it to a meal
 
-1. In a meal on Today, tap **Add food** (or **Add what you ate** while logging).
+1. In a meal on Today, tap **Add Food** (or **Add What You Ate** while logging).
 2. Find the recipe under Recipes, or type its name.
 3. It starts at one serving, or at the amount you usually eat once you've had it a few times. Change the grams to what you'll eat.
 
@@ -62,6 +74,14 @@ A recipe shows in search once it has a name, at least one ingredient, and a weig
 
 Open the recipe from the Recipes tab and change anything. When you close it, meals ahead that hold it, today or later and not logged, take the new numbers. Logged meals keep theirs.
 
-**Remove recipe** at the bottom deletes it. "Meals that hold it keep its numbers."
+**Remove Recipe**, in the `•••` at the top, deletes it. "Meals that hold it keep its numbers."
+
+## Leave an ingredient out for now
+
+Making it without the avocado this week? Open the recipe, swipe the ingredient right and tap **Out for Now**. The dish's numbers leave it out everywhere the recipe is used until you swipe it right again and tap **Bring Back**.
+
+To keep plans from using the whole recipe for a while, press and hold it on the Recipes tab, or swipe it right, and tap **Out for Now**. Its row reads "Out for now · not planned". You can still add it to a meal yourself.
+
+## When an ingredient is an estimate
 
 If an ingredient is still an AI estimate, the recipe's row on the Recipes tab says how many, and so does the recipe, because the dish's numbers are estimates too. Remove that ingredient and add it again from the food database or a label. [Find a food](/help/your-food/find-a-food/) covers both.

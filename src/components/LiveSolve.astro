@@ -86,7 +86,7 @@ const bars = rows.slice(1).map((r) => ({ macro: r.key, name: r.key === 'p' ? 'Pr
 
         <div class="today__action">
           <button type="button" class="pill" data-pill data-tone="key" disabled>
-            <span class="pill__title" data-pill-title>Log snack</span>
+            <span class="pill__title" data-pill-title>Log Snack</span>
             <span class="pill__detail" data-pill-detail hidden></span>
           </button>
         </div>
@@ -192,7 +192,7 @@ const bars = rows.slice(1).map((r) => ({ macro: r.key, name: r.key === 'p' ? 'Pr
     // The one button.
     pill.dataset.tone = canClose ? 'warn' : 'key';
     pill.disabled = !canClose;
-    root.querySelector('[data-pill-title]')!.textContent = canClose ? 'Close the residual' : 'Log snack';
+    root.querySelector('[data-pill-title]')!.textContent = canClose ? 'Close the Residual' : 'Log Snack';
     const detail = root.querySelector<HTMLElement>('[data-pill-detail]')!;
     detail.hidden = !canClose;
     detail.textContent = 'Re-size the 2 meals ahead';

@@ -3,7 +3,7 @@ title: Start your free trial and manage Residual Plus
 description: Everything in Residual is part of Residual Plus. How the free trial works, the three plans, restoring on a new iPhone, and how to cancel.
 lead: Residual Plus is the one subscription, and everything in the app is part of it. There is no free tier. Every plan starts with a free trial, and Apple handles the payment.
 order: 1
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -39,16 +39,16 @@ To change plans or cancel, open Settings on your iPhone, tap your name, then Sub
 
 1. Sign in with the same Apple Account you subscribed with.
 2. Install Residual and open it.
-3. If it asks you to subscribe, tap the “…” button at the top of the screen, then **Restore purchases**.
+3. If it asks you to subscribe, tap the `•••` button at the top of the screen, then **Restore Purchases**.
 
 With iCloud on, your days, foods and targets come back from iCloud too. See [Sync, export and delete your data](/help/data-and-settings/sync-export-delete/).
 
-## The “…” menu
+## The ••• menu
 
 The button at the top right of the Residual Plus screen holds:
 
-- **Restore purchases**, for a subscription you already have.
-- **Export my data**, when the app is locked.
+- **Restore Purchases**, for a subscription you already have.
+- **Export My Data**, when the app is locked.
 - **Terms of Use** and **Privacy Policy**.
 - **What Residual costs, and why**, which opens the pricing page.
 

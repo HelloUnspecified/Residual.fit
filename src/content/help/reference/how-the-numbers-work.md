@@ -3,7 +3,7 @@ title: How calories, portions and re-sizing are worked out
 description: The arithmetic behind Residual’s numbers, why they can differ from a label or another app, how amounts and units work, and the rules the solver follows when it re-sizes a day.
 lead: Every number in Residual comes from the grams of protein, carbs and fat in what you plan and eat. This page is the arithmetic, the units, and the rules the solver keeps to.
 order: 1
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -30,7 +30,7 @@ Residual counts every gram of carbohydrate at 4 calories, fiber included. USDA, 
 
 A day with 35 g of fiber lands roughly 70 to 140 calories above what another tracker shows for the same foods and grams. That's deliberate, and it's one of the FDA's own label methods. It keeps calories a plain function of your macros, so the day can be balanced on all four at once. It also errs the safe way for losing weight: a day that lands on target here is a little under by USDA's count.
 
-Nothing is hidden. A matched food shows its source's number beside Residual's, such as "USDA 23 · macros 30", and the export carries both.
+Nothing is hidden. When a matched food's source gives calories at least 10 kcal and 10% away from Residual's, they show under Residual's number, such as "USDA 105 kcal" or "label 70 kcal". The export carries both.
 
 ## Why a label's calories can differ
 

@@ -1,9 +1,9 @@
 ---
 title: Keep a pantry, and pick each food's unit
 description: Add the foods you keep to Residual’s pantry, mark them in or out of stock so plans use what you have, and pick the unit each food is measured in, such as servings for food that comes in pieces.
-lead: Your pantry is the food you usually have on hand. Plans start from it, using each food’s real numbers, so you can cook from what you buy. Switch a food off when you run out, and plans skip it until it’s back.
+lead: Your pantry is the food you usually have on hand. Plans start from it, using each food’s real numbers, so you can cook from what you buy. Mark a food out of stock when you run out, and plans skip it until it’s back.
 order: 3
-updated: 22 December 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -11,7 +11,7 @@ since: "1.0"
 
 Open the **Pantry** tab. An empty pantry reads "Your pantry is empty", with a button to choose from a list of common foods. Tap the ones you keep, then the button at the bottom, which counts them: **Add 12 foods**.
 
-To add one food at a time, tap **Add a food** at the bottom. Search opens; pick the food, or scan its barcode. [Find a food](/help/your-food/find-a-food/) covers search and labels.
+To add one food at a time, tap **Add a Food** at the bottom. Search opens; pick the food, or scan its barcode. [Find a food](/help/your-food/find-a-food/) covers search and labels.
 
 You can also add a food from elsewhere: swipe a food right in a meal and tap **Pantry**, or swipe a food right in `More → Food library`.
 
@@ -19,21 +19,21 @@ A protein, a carb and something green give the planner plenty to work with.
 
 ## In stock and out of stock
 
-Each food has an **In stock** switch at the right of its row.
+Each food has an icon beside its name. Tap it to switch.
 
-- **On:** the food is on the shelf. Plans can use it.
-- **Off:** the row grays out and reads "Out of stock · plans skip it".
+- **A check:** the food is on the shelf. Plans can use it.
+- **A dashed circle:** you're out. The row grays out and reads "Out of stock · plans skip it".
 
-Swipe a food right for the same switch, or press and hold it for **Mark out of stock**. When you've restocked, tap the `…` at the top and **Mark everything in stock**. The same menu has **Add common foods**.
+You can also swipe a food right and tap **Out of stock** or **In stock**, or press and hold it for **Mark out of stock**. When you've restocked, tap the `•••` at the top and **Mark Everything in Stock**. The same menu has **Add Common Foods**.
 
-The buttons at the top filter the list: **All**, **In Stock** and **Out of Stock**.
+The buttons at the top filter the list: **All**, **In Stock** and **Out of Stock**. The button at the top left switches between detailed and compact rows; Meals, Recipes and the food library have it too.
 
 ## How the pantry shapes your plans
 
 - The planner prefers your pantry when it builds a day, and skips anything out of stock.
 - **Only plan from my pantry**, on the plan form, keeps a plan to the foods you have in stock. See [Plan a day with AI](/help/planning/plan-a-day/).
-- In Close the residual, **Suggest from my pantry** tries your in-stock foods in a meal and lists those that land the day closest.
-- **Suggest a fix** looks in your pantry first.
+- In Close the residual, **Suggest from My Pantry** tries your in-stock foods in a meal and lists those that land the day closest.
+- **Suggest a Fix** looks in your pantry first.
 
 ## Fix a food's numbers
 
@@ -42,6 +42,14 @@ Tap a food to open **Edit food**. It shows where the numbers come from, with **M
 When several foods aren't matched, **Match 4 items to USDA** (with your count) sits at the top of the list. "A match is kept on the item, so meals and plans use the real numbers from then on." [Match AI estimates to real foods](/help/your-food/match-foods/) explains matching.
 
 To remove a food from your pantry, swipe it left and tap **Delete**.
+
+## Say when you eat a food
+
+Oats belong at breakfast. Open the food, tap **Eat At**, and tick **Breakfast**, **Lunch**, **Dinner** or **Snack**, as many as you like. Plans use it only at those meals. **Any Meal** lets it go anywhere.
+
+A food set to Snack alone never makes up a main meal's protein. When you usually eat a food at one meal, the row may suggest it, such as "You usually have this at breakfast. Use Breakfast".
+
+Saved meals have **Eat At** too. You can still add any food to any meal yourself.
 
 ## Pick the unit a food is measured in
 

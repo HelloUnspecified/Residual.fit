@@ -80,7 +80,7 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
 
         <div class="today__action">
           <button type="button" class="pill" data-pill data-tone="warn" aria-haspopup="dialog">
-            <span class="pill__title" data-pill-title>Close the residual</span>
+            <span class="pill__title" data-pill-title>Close the Residual</span>
             <span class="pill__detail" data-pill-detail>Re-size the 2 meals ahead</span>
           </button>
         </div>
@@ -96,7 +96,7 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
               {lands.map((l) => <li class:list={{ 'is-float': l.floats }}><span>{l.label}</span><span>{l.value}</span></li>)}
             </ul>
           </div>
-          <p class="sheet__note">Tap a food to keep it or set its amount, or add one to a meal to see where the day lands with it. The rest re-sizes around it. Nothing changes until you apply.</p>
+          <p class="sheet__note">Tap a food to keep it, set its amount, swap it or remove it, or add one to a meal to see where the day lands with it. The rest re-sizes around it. Nothing changes until you apply.</p>
           {changes.map((c) => (
             <div class="sheet__group">
               <h3>{c.meal}</h3>
@@ -151,7 +151,7 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
       }
       pill.dataset.tone = state === 'after' ? 'key' : 'warn';
       pill.disabled = state === 'after';
-      root.querySelector('[data-pill-title]')!.textContent = state === 'after' ? 'Log snack' : 'Close the residual';
+      root.querySelector('[data-pill-title]')!.textContent = state === 'after' ? 'Log Snack' : 'Close the Residual';
       root.querySelector<HTMLElement>('[data-pill-detail]')!.hidden = state === 'after';
       again.hidden = state !== 'after';
     };

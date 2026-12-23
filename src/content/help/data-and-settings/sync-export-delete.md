@@ -3,7 +3,7 @@ title: Sync, export and delete your data
 description: Where Residual keeps your days and foods, how iCloud sync works and what to check when it doesn’t, how to export a CSV for a spreadsheet, and how to delete your data.
 lead: Your days, foods and targets live on your iPhone and, with iCloud on, in your own private iCloud database. There’s no Residual account. You can take any of it out as a spreadsheet, whenever you want.
 order: 2
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -11,7 +11,7 @@ since: "1.0"
 
 Everything you plan and log is stored on your iPhone. With iCloud on, it's also kept in your private iCloud database, which keeps your devices in sync. There's no account: nothing to sign up for or log in to.
 
-Two things do leave the phone when you use them. Food search sends what you type to USDA FoodData Central. Planning with Claude sends Anthropic what a plan needs, and only once you've said yes; what it sends is in [Choose who plans](/help/planning/who-plans/). The [privacy policy](/privacy/) has the full detail.
+Three things do leave the phone when you use them. Food search sends what you type to USDA FoodData Central. Importing a recipe from a link asks that website for the page, as opening it in a browser would. Planning with Claude sends Anthropic what a plan needs, and only once you've said yes; what it sends is in [Choose who plans](/help/planning/who-plans/). The [privacy policy](/privacy/) has the full detail.
 
 ## Check iCloud sync
 
@@ -42,7 +42,7 @@ The file is named for its days, such as “Residual 2026-11-01 to 2026-11-07.csv
 
 > [!NOTE] When the app is locked
 >
-> If your subscription or trial has ended, More isn't reachable. Tap the “…” button at the top of the Residual Plus screen and choose **Export my data**. It's the same export. See [Locked out, or asked to update](/help/troubleshooting/locked-or-update-required/).
+> If your subscription or trial has ended, More isn't reachable. Tap the `•••` button at the top of the Residual Plus screen and choose **Export My Data**. It's the same export. See [Locked out, or asked to update](/help/troubleshooting/locked-or-update-required/).
 
 ## Delete your data
 
@@ -51,7 +51,7 @@ The file is named for its days, such as “Residual 2026-11-01 to 2026-11-07.csv
 - To remove the iCloud copy, open Settings, tap your name, then iCloud, then Manage Storage, then Residual.
 - To delete anything we hold, such as a support email or your newsletter address, write to support@residual.fit.
 
-The plan requests Residual keeps on your iPhone for planning have their own delete button: **Delete recent plan requests** in `More → AI planning`.
+The plan requests Residual keeps on your iPhone for planning have their own delete button: **Delete Recent Plan Requests** in `More → AI planning`. Turning off **Plan with Claude** there deletes them too.
 
 ## Bring data in
 

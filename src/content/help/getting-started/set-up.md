@@ -4,7 +4,7 @@ description: What happens the first time you open Residual, from the intro pages
 lead: The first time you open Residual, it walks you from a few intro pages to a planned day. It takes a few minutes. Every step after the agreements can be skipped and done later.
 summary: The first run, from the intro to your first plan.
 order: 2
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -15,14 +15,14 @@ Residual needs an iPhone with iOS 27 or later. It's iPhone only, and there is no
 ## The first run, step by step
 
 1. Read the three intro pages and tap **Continue** on each, then **Let's get started**. **Skip** goes straight to the agreements.
-2. Confirm your age. The screen is titled "For adults 18 and older". Tap **Confirm my age** and Apple answers with an age range, never your birthday. If Apple doesn't share one, tap **I'm 18 or older**.
+2. Confirm your age. The screen is titled "For adults 18 and older". Tap **Confirm My Age** and Apple answers with an age range, never your birthday. If Apple doesn't share one, tap **I'm 18 or Older**.
 3. Read the **Terms of Use** and tap **Agree**.
-4. Read the health disclaimer, "Not medical advice", and tap **I understand and agree**.
+4. Read the health disclaimer, "Not medical advice", and tap **I Understand and Agree**.
 5. Start your Residual Plus free trial, unless you already subscribe. Every plan starts with a free trial, and you can restore a subscription you already have from the same screen. [Residual Plus](/help/data-and-settings/residual-plus/) explains the plans, and [pricing](/pricing/) shows what they cost.
-6. Set your targets. Choose **I have my numbers** to type the ones a coach or dietitian gave you, or **Suggest for me** to work them out from your body, activity and goal. Every number stays editable.
-7. Tap **Try a practice day**, or **Skip the practice** to go straight to Today.
-8. After the practice day, Residual asks "What do you keep?". Tap **Choose my foods** to pick a few foods you usually have, so your first plan starts from them, or **Skip for now**. You only see this step if your pantry is empty.
-9. Tap **Plan my real day**. The plan form opens for today.
+6. Set your targets. Choose **I Have My Numbers** to type the ones a coach or dietitian gave you, or **Suggest for Me** to work them out from your body, activity and goal. Every number stays editable.
+7. Tap **Try a Practice Day**, or **Skip the Practice** to go straight to Today.
+8. After the practice day, Residual asks "What do you keep?". Tap **Choose My Foods** to pick a few foods you usually have, so your first plan starts from them, or **Skip for Now**. You only see this step if your pantry is empty.
+9. Tap **Plan My Real Day**. The plan form opens for today.
 
 > [!NOTE] If you skipped the intro
 >
@@ -30,9 +30,9 @@ Residual needs an iPhone with iOS 27 or later. It's iPhone only, and there is no
 
 ## Setting your targets
 
-On **I have my numbers**, type calories, protein, carbs and fat, each with a range. Landing anywhere inside a range counts.
+On **I Have My Numbers**, type calories, protein, carbs and fat, each with a range. Landing anywhere inside a range counts.
 
-On **Suggest for me**, the calorie calculator works out all four targets from your body, your activity and your goal. If you switch back to **I have my numbers**, what you typed there is still there.
+On **Suggest for Me**, the calorie calculator works out all four targets from your body, your activity and your goal. If you switch back to **I Have My Numbers**, what you typed there is still there.
 
 A calorie target under 1,200 kcal a day needs you to confirm a doctor or dietitian set it before you can go on. More on targets, ranges and their order is in [Set your daily targets](/help/targets/daily-targets/).
 
