@@ -29,7 +29,7 @@ The math is deterministic. The same day gives the same answer every time, and th
 
 ## How far it goes
 
-Targets land in the order on `More → Daily targets`, and a target set to **Floats** comes last. Each portion stays between about half and double its plan, and new amounts snap to your portion rounding; a food measured in servings moves a whole serving at a time. [How calories, portions and re-sizing are worked out](/help/reference/how-the-numbers-work/) has every rule the solver keeps to.
+Close the residual brings every target into range, then gets each one as close to its number as it can. Targets land in the order on `More → Daily targets`, and a target set to **Floats** comes last. Each portion stays between about half and double its plan, and new amounts snap to your portion rounding; a food measured in servings moves a whole serving at a time. [How calories, portions and re-sizing are worked out](/help/reference/how-the-numbers-work/) has every rule the solver keeps to.
 
 When the meals ahead can't land the day inside those limits, Today says so: “Dinner alone can't fully recover.” Close the residual still gets as close as it can. [When the day can't land](/help/closing-the-residual/when-the-day-cant-land/) covers the ways out.
 
@@ -57,6 +57,6 @@ Sometimes the food is the problem, not its amount. Under a meal in the review, t
 
 Recalibrate is for a day that already lands in range but could land closer. It's in the `•••` menu at the bottom of Today, and you can use it whenever a meal you haven't logged has food to re-size.
 
-It opens the same review, titled Recalibrate. Each food stays near the amount it has now, so the changes are small. Apply them and the new amounts become your plan.
+It opens the same review, titled Recalibrate. Each food stays near the amount it has now, so the changes are small. Right after you close the residual there's often nothing left to gain. Apply them and the new amounts become your plan.
 
 On a day that's off, Recalibrate closes the residual instead. When the meals can't land any closer, it says “Nothing to change: this is as close as these meals can get.”

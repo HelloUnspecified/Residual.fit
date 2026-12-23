@@ -76,7 +76,8 @@ When you close the residual, the solver re-sizes the meals you haven't eaten. It
 - Targets land in the order they're listed on `More → Daily targets`, usually calories, then protein, carbs and fat. A later target is never allowed to push an earlier one out of its range.
 - A target set to **Floats** is aimed for after the others, and missing it never marks the day off.
 - Landing anywhere inside a range counts as on target.
-- Each portion changes as little as it can: never below about half or above about double what was planned.
+- Once every target is in range, it goes on to get each one as close to its number as it can, in the same order.
+- A portion is never below about half or above about double what was planned.
 - New amounts snap to **Round portions to** on Daily targets, 5 g unless you change it. A food measured in servings moves a whole serving at a time.
 - Re-sizing is plain arithmetic, never AI. The same day gives the same portions, and re-sizing a day that hasn't changed changes nothing.
 - A day already in range is left alone. If every target sits inside its range, nothing is re-sized.
