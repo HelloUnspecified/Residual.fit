@@ -19,11 +19,11 @@ Swipe the other way for **Copy** and **Remove**.
 
 When the day lands in range, the button at the bottom of Today names the next meal to eat, such as **Log Lunch**.
 
-![Residual's Today screen. Breakfast is logged with a lock beside 465 kcal. Lunch, Snack and Dinner are planned, each with a dashed line. The sentence under the ring reads Lands in range. Three meals ahead, sized to fit. The button at the bottom reads Log lunch.](shot:01-today "The day lands in range, so the button offers the next meal: Log Lunch.")
+![Residual's Today screen. Breakfast is logged with a lock beside 489 kcal. Lunch, Snack and Dinner are planned, each with a dashed line. The sentence under the ring reads Lands in range. Three meals ahead, sized to fit. The button at the bottom reads Log Lunch.](shot:01-today "The day lands in range, so the button offers the next meal: Log Lunch.")
 
 1. Tap **Log Lunch** (or whichever meal it names). The meal opens, ready to log, with every amount filled in from the plan.
 2. Check it against what you ate. If anything differed, change it here; [Log what you actually ate](/help/logging/log-what-you-ate/) shows how.
-3. Tap **Log Meal** at the bottom. The button shows the meal's calories, for example **Log Meal · 562 kcal**.
+3. Tap **Log Meal** at the bottom. The button shows the meal's calories, for example **Log Meal · 587 kcal**.
 
 Residual says "Logged Lunch." and takes you back to Today. Tapping the meal itself opens the same screen.
 

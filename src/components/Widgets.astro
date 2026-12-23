@@ -3,12 +3,13 @@ import Shot from './Shot.astro';
 
 // The real widgets, off a real Home Screen (WidgetShots in the app's repo; scripts/shots.mjs cuts them out). Each has
 // its own corners on the page's own ground, the way it sits among your apps. The Clock reads the real time, so it
-// agrees with this day only when captured after the day's first meal.
+// agrees with this day only when captured after the day's first meal; until there is one, it isn't shown here, and
+// neither are the Lock Screen's, which need a capture taken by hand.
 const small = [
-  { name: 'widget-landing-small', alt: 'The small Landing widget: the ring zoomed in on the range, In range, 44 calories under, and Log lunch.' },
-  { name: 'widget-clock-small', alt: 'The small Clock widget: a 24-hour dial with a mark per meal, a hand at the time, and when lunch is.' },
-  { name: 'widget-left-small', alt: 'The small Left widget: 1,635 calories left on the ring, and Lands in range.' },
-  { name: 'widget-plan-small', alt: 'The small Plan widget: the ring split into the day’s meals, lunch next at 562 calories, and Log lunch.' },
+  { name: 'widget-landing-small', alt: 'The small Landing widget: the ring zoomed in on the range, 13 calories under and in range, and Log Lunch.' },
+  { name: 'widget-eaten-small', alt: 'The small Eaten widget: 489 of 2,100 on the ring, and Lands in range.' },
+  { name: 'widget-left-small', alt: 'The small Left widget: 1,611 calories left on the ring, and Lands in range.' },
+  { name: 'widget-plan-small', alt: 'The small Plan widget: the ring split into the day’s meals, lunch next at 587 calories, and Log Lunch.' },
 ];
 ---
 <section id="widgets" class="widgets wrap" aria-labelledby="widgets-title">
@@ -18,13 +19,12 @@ const small = [
       <p class="lead" data-reveal style="--i:1">Six widgets for the Home Screen and the Lock Screen: Landing, Clock, Next Up, Eaten, Left and Plan. Same numbers, same words as the ring. A widget's Log button opens the meal; it never logs by itself.</p>
     </div>
     <div class="widgets__grid">
-      <figure class="w" data-reveal><Shot name="widget-landing-large" alt="The large Landing widget: the ring and each macro zoomed in on its range, every one in range; Lands in range, three meals ahead, sized to fit; the day's meals; and a button, Log lunch at 12:15 PM." sizes="(min-width: 64em) 30rem, 100vw" widths={[480, 960]} /></figure>
+      <figure class="w" data-reveal><Shot name="widget-landing-large" alt="The large Landing widget: the ring and each macro zoomed in on its range, every one in range; Lands in range, three meals ahead, sized to fit; the day's meals; and a button, Log Lunch." sizes="(min-width: 64em) 30rem, 100vw" widths={[480, 960]} /></figure>
       <div class="w__small">
         {small.map((w, i) => <figure class="w" data-reveal style={`--i:${i}`}><Shot name={w.name} alt={w.alt} sizes="(min-width: 64em) 18rem, 45vw" widths={[300, 492]} /></figure>)}
       </div>
-      <figure class="w" data-reveal style="--i:1"><Shot name="widget-next-medium" alt="The medium Next Up widget: Lands in range; next, lunch, 562 calories, 54 protein, 53 carbs, 15 fat; and the day's meals around the ring." sizes="(min-width: 64em) 30rem, 100vw" widths={[480, 960]} /></figure>
-      <figure class="w" data-reveal style="--i:2"><Shot name="widget-eaten-medium" alt="The medium Eaten widget: 465 of 2,100 on the ring, and bars for protein, carbs and fat with what's eaten and where each lands." sizes="(min-width: 64em) 30rem, 100vw" widths={[480, 960]} /></figure>
-      <figure class="w w--lock" data-reveal style="--i:3"><Shot name="widget-lockscreen" alt="The Lock Screen widgets on a wallpaper: Lands in range, 465 of 2,100 kcal, Log lunch; and the ring zoomed in on the range." sizes="(min-width: 64em) 62rem, 100vw" /></figure>
+      <figure class="w" data-reveal style="--i:1"><Shot name="widget-next-medium" alt="The medium Next Up widget: Lands in range; next, lunch, 587 calories, 55 protein, 58 carbs, 15 fat; and the day's meals around the ring." sizes="(min-width: 64em) 30rem, 100vw" widths={[480, 960]} /></figure>
+      <figure class="w" data-reveal style="--i:2"><Shot name="widget-eaten-medium" alt="The medium Eaten widget: 489 of 2,100 on the ring, and bars for protein, carbs and fat with what's eaten and where each lands." sizes="(min-width: 64em) 30rem, 100vw" widths={[480, 960]} /></figure>
     </div>
   </div>
 </section>
@@ -38,7 +38,6 @@ const small = [
   .widgets__grid { margin-top: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 22px); align-items: start; }
   .w { margin: 0; }
   .w :global(img) { width: 100%; height: auto; }
-  .w--lock { grid-column: 1 / -1; }
   .w__small { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: inherit; }
 
   @media (max-width: 64em) {

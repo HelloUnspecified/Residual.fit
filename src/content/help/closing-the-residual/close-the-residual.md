@@ -13,7 +13,7 @@ The gap between where the day was planned to land and where it will land now is 
 
 The math is deterministic. The same day gives the same answer every time, and there is no AI in this step. Claude or Apple Intelligence may have written your plan, but the re-size is the solver alone.
 
-![Residual's Today screen. The number in the ring, 1,264 of 2,100 kcal, is amber. The sentence under the ring reads Calories over 175. Two meals ahead can absorb it. Lunch is logged at 799 kcal with a chip reading Off plan, plus 237 kcal. The button at the bottom reads Close the residual, Re-size the 2 meals ahead.](shot:03a-drift "Lunch ran 237 kcal over. The sentence under the ring says what that does to the day, and the button at the bottom becomes Close the residual.")
+![Residual's Today screen. The number in the ring, 1,288 of 2,100 kcal, is amber. The sentence under the ring reads Calories over 200. Two meals ahead can absorb it. Lunch is logged at 799 kcal with a chip reading Off plan, plus 212 kcal. The button at the bottom reads Close the Residual, Re-size the 2 meals ahead.](shot:03a-drift "Lunch ran 212 kcal over. The sentence under the ring says what that does to the day, and the button at the bottom becomes Close the Residual.")
 
 ## Close the residual, step by step
 

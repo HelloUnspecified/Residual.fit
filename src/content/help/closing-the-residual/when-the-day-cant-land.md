@@ -23,7 +23,7 @@ Tap it anyway. Residual gets the day as close as it can, and the review shows wh
 
 ## "As close as it gets"
 
-After you've closed the residual, a day that's still off keeps saying what's out, such as "Calories over 175.", followed by "As close as it gets". Residual has done what re-sizing can do, so the button moves on to the next meal to log.
+After you've closed the residual, a day that's still off keeps saying what's out, such as "Calories over 200.", followed by "As close as it gets". Residual has done what re-sizing can do, so the button moves on to the next meal to log.
 
 If you tap **Close the Residual** when there's nothing left to move, Residual says "Nothing to change: this is as close as these meals can get."
 

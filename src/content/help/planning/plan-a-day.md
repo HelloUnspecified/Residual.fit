@@ -37,7 +37,7 @@ The plan opens as "Proposed plan". At the top is who wrote it, such as "Planned 
 
 Below are the meals, each with its foods and amounts. What you see is what **Accept the Plan** adds.
 
-![Residual's Proposed plan. The header reads Planned by Claude. The ring reads 2,038 planned of 2,100, with bars for protein, carbs and fat. The sentence reads Lands in range. Accept it, and the day is planned. A green line reads All 15 foods matched from foods you've used. Breakfast, a berry yogurt bowl, lists Greek yogurt 250 g, blueberries 100 g, granola 45 g and honey 10 g. The button at the bottom reads Accept the plan, 2,038 kcal.](shot:02b-proposal "The proposed plan: who wrote it, where the day lands, and every food and amount.")
+![Residual's Proposed plan. The header reads Planned by Claude. The ring reads 2,087 planned of 2,100, with bars for protein, carbs and fat. The sentence reads Lands in range. Accept it, and the day is planned. A green line reads All 15 foods matched from foods you've used. Breakfast, a berry yogurt bowl, lists Greek yogurt 250 g, blueberries 100 g, granola 50 g and honey 10 g. The button at the bottom reads Accept the Plan, 2,087 kcal.](shot:02b-proposal "The proposed plan: who wrote it, where the day lands, and every food and amount.")
 
 ## Change the foods before you accept
 

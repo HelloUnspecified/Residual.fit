@@ -12,11 +12,13 @@ import type { Shot as ShotRef } from '../../lib/releases';
 interface Props { shot: ShotRef; compact?: boolean }
 const { shot, compact = false } = Astro.props;
 
+// A published version's notes keep that version's own captures, in a folder of src/assets/shots named for it, so a
+// newer set never changes what an older release shows. The windows are placed on 1.1.0's screens.
 const crops: Record<string, { ratio: string; y: string }> = {
   // Lunch being logged: the plan, what you ate and each row's drift.
-  '04-log': { ratio: '1206 / 1230', y: '28%' },
+  '1.1.0/04-log': { ratio: '1206 / 1230', y: '28%' },
   // Lunch on Today with its Off plan chip.
-  '03a-drift': { ratio: '1206 / 290', y: '68.6%' },
+  '1.1.0/03a-drift': { ratio: '1206 / 290', y: '68.6%' },
 };
 const crop = crops[shot.name];
 ---

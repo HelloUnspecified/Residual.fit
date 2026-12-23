@@ -7,25 +7,26 @@ import '../../styles/today.css';
 // The screenshot day from the app (2,100 kcal, 150 P, 220 C, 70 F with fat floating): breakfast and a lunch that
 // ran over are logged, the snack and dinner are still planned. Every number here, including the result of Close
 // the residual, is the app's own, read off its captures (scripts/screenshots/capture.sh: 03a-drift, 03b-review,
-// 03c-after), so this fragment shows what the app really does on that day. The home page's LiveSolve is the one
+// 03c-after), so this fragment shows what the app really does on that day. The dinner's last three foods are below
+// the captures' edge; their amounts are the only ones on the app's 5 g steps that give the totals the captures show. The home page's LiveSolve is the one
 // that computes in the browser.
-const target = 2100, tol = 100;
-const eaten = 1264, landsBefore = 2275, landsAfter = 2200;
-const before = { p: 157, c: 238, f: 77 }, after = { p: 155, c: 236, f: 71 }, logged = { p: 91, c: 144, f: 36 };
+const target = 2100, tol = 50;
+const eaten = 1288, landsBefore = 2300, landsAfter = 2148;
+const before = { p: 157, c: 241, f: 78 }, after = { p: 148, c: 235, f: 68 }, logged = { p: 92, c: 146, f: 37 };
 const targets = { p: [150, 10], c: [220, 25], f: [70, 15] };
 const meals = [
-  { name: 'Snack', macros: '20P · 38C · 11F', kcal: 333, time: '3:30 PM', after: { macros: '19P · 35C · 9F', kcal: 295 } },
-  { name: 'Dinner', macros: '46P · 56C · 30F', kcal: 678, time: '6:30 PM', after: { macros: '44P · 56C · 26F', kcal: 641 } },
+  { name: 'Snack', macros: '20P · 38C · 11F', kcal: 333, time: '3:30 PM', after: { macros: '19P · 36C · 9F', kcal: 295 } },
+  { name: 'Dinner', macros: '46P · 56C · 30F', kcal: 678, time: '6:30 PM', after: { macros: '37P · 53C · 23F', kcal: 565 } },
 ];
 const changes = [
-  { meal: 'Snack', foods: [{ name: 'Apple, Fuji', from: 180, to: 170 }, { name: 'Peanut butter', from: 20, to: 15 }] },
-  { meal: 'Dinner', foods: [{ name: 'Salmon, baked', from: 170, to: 165 }, { name: 'Olive oil', from: 8, to: 5 }] },
+  { meal: 'Snack', foods: [{ name: 'Apple, Fuji', from: 180, to: 175 }, { name: 'Peanut butter', from: 20, to: 15 }, { name: 'Greek yogurt, nonfat', from: 150, to: 145 }] },
+  { meal: 'Dinner', foods: [{ name: 'Salmon, baked', from: 170, to: 135 }, { name: 'Sweet potato, baked', from: 220, to: 205 }, { name: 'Broccoli, steamed', from: 150, to: 145 }, { name: 'Olive oil', from: 8, to: 5 }] },
 ];
 const lands = [
-  { label: 'Calories', value: '2,200 / 2,100' },
-  { label: 'Protein', value: '155 g / 150 g' },
-  { label: 'Carbs', value: '236 g / 220 g' },
-  { label: 'Fat', value: '71 g · floats', floats: true },
+  { label: 'Calories', value: '2,148 / 2,100' },
+  { label: 'Protein', value: '148 g / 150 g' },
+  { label: 'Carbs', value: '235 g / 220 g' },
+  { label: 'Fat', value: '68 g · floats', floats: true },
 ];
 const fmt = (n: number) => n.toLocaleString('en-US');
 const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol: targets[k][1], planned, eaten: logged[k] });
@@ -55,19 +56,19 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
           </div>
         </div>
 
-        <p class="verdict" data-tone="warn"><strong data-lead>Calories over 175.</strong> <span data-detail>Two meals ahead can absorb it.</span></p>
+        <p class="verdict" data-tone="warn"><strong data-lead>Calories over 200.</strong> <span data-detail>Two meals ahead can absorb it.</span></p>
 
         <h2 class="today__kicker">Your day</h2>
         <ul class="today__rows">
           <li class="row">
             <span class="row__mark"></span>
-            <div class="row__line"><strong>Breakfast</strong><span class="nums">465 kcal</span></div>
-            <div class="row__line row__sub nums"><span>33P · 56C · 12F</span><span>7:30 AM</span></div>
+            <div class="row__line"><strong>Breakfast</strong><span class="nums">489 kcal</span></div>
+            <div class="row__line row__sub nums"><span>33P · 59C · 13F</span><span>7:30 AM</span></div>
           </li>
           <li class="row row--diverged">
             <span class="row__mark"></span>
             <div class="row__line"><strong>Lunch</strong><span class="nums">799 kcal</span></div>
-            <div class="row__line row__sub nums"><span>58P · 88C · 24F</span><span class="chip">Off plan · +237 kcal</span></div>
+            <div class="row__line row__sub nums"><span>58P · 88C · 24F</span><span class="chip">Off plan · +212 kcal</span></div>
           </li>
           {meals.map((f) => (
             <li class="row row--ahead" data-meal={f.name} data-after={JSON.stringify(f.after)}>
@@ -122,10 +123,10 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
   const root = document.querySelector<HTMLElement>('[data-closehero]');
   const stage = root?.closest<HTMLElement>('.hero__stage');
   if (root && stage) {
-    const target = 2100, tol = 100, eaten = 1264;
+    const target = 2100, tol = 50, eaten = 1288;
     const targets = { p: [150, 10], c: [220, 25], f: [70, 15] } as const;
-    const logged = { p: 91, c: 144, f: 36 };
-    const days = { before: { lands: 2275, p: 157, c: 238, f: 77 }, after: { lands: 2200, p: 155, c: 236, f: 71 } };
+    const logged = { p: 92, c: 146, f: 37 };
+    const days = { before: { lands: 2300, p: 157, c: 241, f: 78 }, after: { lands: 2148, p: 148, c: 235, f: 68 } };
     const sheet = root.querySelector<HTMLElement>('[data-sheet]')!;
     const again = stage.querySelector<HTMLElement>('[data-again]')!;
     const pill = root.querySelector<HTMLButtonElement>('[data-pill]')!;
@@ -142,7 +143,7 @@ const m = (k: 'p' | 'c' | 'f', planned: number) => ({ target: targets[k][0], tol
         setBar(el, { target: targets[k][0], tol: targets[k][1], planned: d[k], eaten: logged[k], off: outside ? 'warn' : undefined });
       }
       root.querySelector<HTMLElement>('.verdict')!.dataset.tone = state === 'after' ? 'good' : 'warn';
-      root.querySelector('[data-lead]')!.textContent = state === 'after' ? 'Lands in range.' : 'Calories over 175.';
+      root.querySelector('[data-lead]')!.textContent = state === 'after' ? 'Lands in range.' : 'Calories over 200.';
       root.querySelector('[data-detail]')!.textContent = state === 'after' ? 'Two meals ahead, sized to fit.' : 'Two meals ahead can absorb it.';
       for (const r of rows) {
         const k = r.li.querySelector<HTMLElement>('[data-kcal]')!;

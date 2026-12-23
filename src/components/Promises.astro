@@ -10,8 +10,8 @@ import MacroBar from './MacroBar.astro';
       <article class="tile tile--7" data-reveal>
         <div class="tile__ui tile__ui--ring" data-ui aria-hidden="true">
           <div class="close">
-            <DayRing target={2100} tol={100} planned={2052} eaten={1264} />
-            <div class="close__n nums"><strong>2,052</strong><span>lands, of 2,100</span></div>
+            <DayRing target={2100} tol={50} planned={2148} eaten={1288} />
+            <div class="close__n nums"><strong>2,148</strong><span>lands, of 2,100</span></div>
           </div>
         </div>
         <div class="tile__cap"><h3>Close counts</h3><p>Every target has its own ± range. Land anywhere inside it and the day is a win. The band is on the ring, with an edge at each end, so you can see it.</p></div>
@@ -41,9 +41,9 @@ import MacroBar from './MacroBar.astro';
           <div class="offrow">
             <span class="offrow__mark"></span>
             <div class="offrow__line"><strong>Lunch</strong><span class="nums">799 kcal</span></div>
-            <div class="offrow__line offrow__sub nums"><span>58P · 88C · 24F</span><span class="chip">Off plan · +237 kcal</span></div>
+            <div class="offrow__line offrow__sub nums"><span>58P · 88C · 24F</span><span class="chip">Off plan · +212 kcal</span></div>
           </div>
-          <p class="offverdict"><strong>Calories over 175.</strong> Two meals ahead can absorb it.</p>
+          <p class="offverdict"><strong>Calories over 200.</strong> Two meals ahead can absorb it.</p>
         </div>
         <div class="tile__cap"><h3>Off plan, said plainly</h3><p>Eat something unplanned and the day says so in plain words. Then the meals ahead re-size: the same food in new amounts, and you see every change first.</p></div>
       </article>
@@ -57,7 +57,7 @@ import MacroBar from './MacroBar.astro';
 
       <article class="tile tile--4" data-reveal style="--i:1">
         <div class="tile__ui tile__ui--bar" data-ui aria-hidden="true">
-          <MacroBar name="Fat" target={70} tol={15} planned={76} eaten={36} floats />
+          <MacroBar name="Fat" target={70} tol={15} planned={68} eaten={37} floats />
           <p class="floats">Floats · balanced last</p>
         </div>
         <div class="tile__cap"><h3>One macro can float</h3><p>Let a macro float. It's balanced last and never marks your day off. You choose the order the rest land in.</p></div>

@@ -15,7 +15,7 @@ The calendar button on the right opens a month, to jump to any day. Moving betwe
 
 Once you scroll past the ring, a small ring and one line take the date's place, showing the gauge you're on in short. Tap it to go back up.
 
-![Residual's Today screen. The ring reads 465 of 2,100 kcal, labelled Eaten. Bars for protein, carbs and fat show eaten and planned grams against each target, and Fiber reads 31 g, 2 unknown. The sentence reads Lands in range. Three meals ahead, sized to fit. Under YOUR DAY, Breakfast is logged and locked; Lunch, Snack and Dinner are planned. The button at the bottom reads Log lunch.](shot:01-today "A day under way: breakfast eaten, three meals ahead, and the next step is to log lunch.")
+![Residual's Today screen. The ring reads 489 of 2,100 kcal, labelled Eaten. Bars for protein, carbs and fat show eaten and planned grams against each target, and Fiber reads 32 g, 2 unknown. The sentence reads Lands in range. Three meals ahead, sized to fit. Under YOUR DAY, Breakfast is logged and locked; Lunch, Snack and Dinner are planned. The button at the bottom reads Log Lunch.](shot:01-today "A day under way: breakfast eaten, three meals ahead, and the next step is to log lunch.")
 
 ## The ring and the bars
 
@@ -57,7 +57,7 @@ The wide button at the bottom always names your next step, and it changes with t
 | N kcal still to plan. | The day is short and there's room for another meal. | **Plan the Rest**, with the calories left |
 | Lands in range. | Eat the plan and every target lands. | **Log** and the next meal, such as **Log Lunch** |
 | Plan lands over. / Plan lands short. | Nothing is eaten yet, and the plan misses a range. | **Close the Residual**, "Size the N meals to fit" |
-| A target and how far off, such as "Calories over 175." | Something you logged pushed the day out of range. | **Close the Residual**, "Re-size the N meals ahead" |
+| A target and how far off, such as "Calories over 200." | Something you logged pushed the day out of range. | **Close the Residual**, "Re-size the N meals ahead" |
 | The same, then "Dinner alone can't fully recover." | The meals ahead can't absorb it within their limits. | **Close the Residual** in red, "Re-size the last meal" |
 | You changed your numbers. | New targets leave this plan off. | **Close the Residual**, or **Plan the Rest** |
 | Day done. | Every meal is logged and every target is in range. | **Plan Tomorrow** |
@@ -65,7 +65,7 @@ The wide button at the bottom always names your next step, and it changes with t
 
 On a past day the button logs a meal you haven't, or offers **Copy This Day** when there's something to copy. "As close as it gets" after the verdict means the meals ahead have already been sized as far as they can go.
 
-![Residual's Today screen after an off-plan lunch. The number in the ring, 1,264 of 2,100 kcal, is amber. The sentence reads Calories over 175. Two meals ahead can absorb it. Lunch is logged with a chip reading Off plan, plus 237 kcal. The button at the bottom reads Close the residual, Re-size the 2 meals ahead.](shot:03a-drift "Lunch ran over. The sentence says by how much, and the button becomes Close the residual.")
+![Residual's Today screen after an off-plan lunch. The number in the ring, 1,288 of 2,100 kcal, is amber. The sentence reads Calories over 200. Two meals ahead can absorb it. Lunch is logged with a chip reading Off plan, plus 212 kcal. The button at the bottom reads Close the Residual, Re-size the 2 meals ahead.](shot:03a-drift "Lunch ran over. The sentence says by how much, and the button becomes Close the residual.")
 
 Amber and red on Today mean the day won't land in range as it stands. See [Close the residual](/help/closing-the-residual/close-the-residual/), and [When the day can't land](/help/closing-the-residual/when-the-day-cant-land/) for red.
 
@@ -73,7 +73,7 @@ Amber and red on Today mean the day won't land in range as it stands. See [Close
 
 Your meals and notes, in order. A planned meal has a gray dashed line at its left; a logged meal has a solid line and a lock beside its calories. Each row shows its calories, its protein, carbs and fat, and its time.
 
-A logged meal that differs from its plan shows a chip such as "Off plan · +237 kcal". Its line stays green while the difference is inside the day's ranges, and turns amber once it's past one. A planned meal can also show "N to match" when some of its foods are AI estimates, or "Getting thin" when it has been re-sized to under half its planned calories.
+A logged meal that differs from its plan shows a chip such as "Off plan · +212 kcal". Its line stays green while the difference is inside the day's ranges, and turns amber once it's past one. A planned meal can also show "N to match" when some of its foods are AI estimates, or "Getting thin" when it has been re-sized to under half its planned calories.
 
 Tap a meal to open it. Swipe a planned meal right to log it as planned, or left to copy or remove it. Swipe a logged meal right to unlock it. **Reorder** on the header lets you drag meals into a new order. With nothing planned, the card reads "No meals yet", or "No meals logged" on a past day.
 

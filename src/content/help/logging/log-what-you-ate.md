@@ -20,7 +20,7 @@ Nothing you change here counts until you tap **Log Meal**.
 3. If you skipped a planned food, swipe it left and tap **Didn't eat**. It stays in the meal with nothing eaten, so the change shows.
 4. If you ate something extra, tap **Add What You Ate** and find it. [Find a food](/help/your-food/find-a-food/) covers search, barcodes and labels.
 5. Under Details, **Eaten at** is set to now. Change it if you ate earlier.
-6. Tap **Log Meal** at the bottom. It shows what you're logging, for example **Log Meal · 609 kcal**.
+6. Tap **Log Meal** at the bottom. It shows what you're logging, for example **Log Meal · 633 kcal**.
 
 The **+** and **−** move by your portion rounding, 5 g unless you've changed it under `More → Daily targets`. A food measured in Servings moves half a serving at a time.
 
@@ -28,7 +28,7 @@ The **+** and **−** move by your portion rounding, 5 g unless you've changed i
 
 As soon as you change something, the header reads **Logging · in progress**. The summary at the top compares the plan with what you've entered.
 
-![A meal open to log. The header reads Logging · in progress, over Lunch. The summary shows Plan, Ate and Drift for calories, protein, carbs, fat and fiber: 562 planned, 609 eaten, plus 47 calories. Under it in amber: Off plan · inside the day's bands. Below, What you ate lists chicken breast at 180 g, with plan 150 g beside it. The button at the bottom reads Log meal · 609 kcal.](shot:04-log "Lunch, logged 47 kcal over its plan. That's inside the day's bands.")
+![A meal open to log. The header reads Logging · in progress, over Lunch. The summary shows Plan, Ate and Drift for calories, protein, carbs, fat and fiber: 587 planned, 633 eaten, plus 46 calories, headed Off Plan in amber. Below, What you ate lists chicken breast at 180 g, with plan 150 g beside it. The button at the bottom reads Log Meal · 633 kcal.](shot:04-log "Lunch, logged 46 kcal over its plan. That's inside the day's bands.")
 
 | Part | What it shows |
 | --- | --- |
@@ -45,7 +45,7 @@ Under each food you changed, the planned amount shows, for example "plan 150 g".
 
 ## On Today
 
-A meal that differed from its plan shows a chip with the difference, for example **Off plan · +237 kcal**. Its line turns amber when the difference is past a range of the day, and stays green when it isn't.
+A meal that differed from its plan shows a chip with the difference, for example **Off plan · +212 kcal**. Its line turns amber when the difference is past a range of the day, and stays green when it isn't.
 
 If what you ate moves the day out of range, the button at the bottom becomes **Close the Residual**. That re-sizes the meals you haven't eaten. See [Close the residual](/help/closing-the-residual/close-the-residual/).
 
