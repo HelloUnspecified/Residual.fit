@@ -10,7 +10,6 @@ What's here
   03a-drift     Lunch ran over; the meals ahead re-size
   04-log        Logging what you actually ate
   05-targets    Targets as ranges
-  widget-lockscreen  The Lock Screen widgets
 
 Using these
 You may use these files to write about Residual. Please don't alter the icon or the mark, and don't

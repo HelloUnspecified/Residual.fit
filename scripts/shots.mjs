@@ -23,7 +23,8 @@ const gauges = ['eaten', 'landing', 'left', 'plan', 'clock'];
 // Cards, by a point inside them. The bg is the card's surroundings, read from the capture.
 const cards = [
   { name: 'card-grocery', frame: '08-grocery', x: 600, y: 1400 },
-  { name: 'card-pantry', frame: '07a-pantry', x: 600, y: 1150 },
+  // The Add a Food button lies over this card's last rows of white, so the cut ends just above the button.
+  { name: 'card-pantry', frame: '07a-pantry', x: 600, y: 1150, bottom: 2192 },
   { name: 'card-log', frame: '04-log', x: 600, y: 1200 },
 ];
 // The hero on a gauge: the ring and the bars, and its name; full width, on the app's own ground. Since 1.1.0 the
@@ -66,6 +67,7 @@ for (const mode of modes) {
   for (const c of cards) {
     const file = join(from, `${c.frame}-${mode}.png`);
     const box = await find(file, c.x, c.y);
+    if (c.bottom) box.height = Math.min(box.height, c.bottom - box.top);
     console.log(c.name, mode, box);
     await sharp(file).extract(box).png({ compressionLevel: 9 }).toFile(join(out, `${c.name}-${mode}.png`));
   }
@@ -86,7 +88,8 @@ if (home) {
     { name: 'widget-landing-large', page: 1, left: col[0], top: row[1], width: wide, height: tall },
     { name: 'widget-left-small', page: 2, left: col[0], top: row[0], width: small, height: small },
     { name: 'widget-plan-small', page: 2, left: col[1], top: row[0], width: small, height: small },
-    { name: 'widget-clock-small', page: 2, left: col[0], top: row[1], width: small, height: small },
+    // The small Clock (page 2, col[0], row[1]) is left out: it reads the real time, and 1.2.0's captures were taken
+    // before the day's first meal, so it said "0m since you ate" beside a logged breakfast.
     { name: 'widget-next-medium', page: 2, left: col[0], top: row[2], width: wide, height: small },
     { name: 'widget-eaten-medium', page: 3, left: col[0], top: row[0], width: wide, height: small },
   ];

@@ -60,7 +60,7 @@ export const site = {
     'Only plan from my pantry: a switch that keeps every food in the plan to what you have',
     'Plan any day ahead, and copy a meal across the next two weeks at once: every day, weekdays or weekends',
     'Log what you actually ate; the plan is never overwritten',
-    'Close the residual: a deterministic solver re-sizes the meals still ahead by the smallest plausible change',
+    'Close the residual: a deterministic solver re-sizes the meals still ahead to get the day into range, then as close to your targets as it can',
     'One ring with five gauges you tap through: eaten, landing, left, plan and clock',
     'A sentence that says where the day will land before you eat it, and one button for what to do next',
     'Six widgets for the Home Screen and the Lock Screen: Landing, Clock, Next Up, Eaten, Left and Plan',

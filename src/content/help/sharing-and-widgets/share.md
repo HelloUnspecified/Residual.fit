@@ -3,7 +3,7 @@ title: Share your day, a meal or a recipe
 description: Share an image of your day from the ring, or send a meal, recipe or food by link or AirDrop. A shared meal can be sized to the other person’s calorie target.
 lead: There are two kinds of share. Your day goes out as an image, for a story or a chat. A meal, a recipe or a food goes out as a link that opens in Residual, where the other person can keep it.
 order: 1
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -28,9 +28,9 @@ Anything you can keep in Residual can be sent to someone else. Each share opens 
 
 | To share | Do this |
 | --- | --- |
-| A meal on Today | Press and hold it, then tap **Share**. In the open meal, it's the share button at the top. |
-| A saved meal | On the Meals tab, swipe it right or press and hold it. |
-| A recipe | On the Recipes tab, swipe it right or press and hold it, or use the share button in the open recipe. |
+| A meal on Today | Press and hold it, then tap **Share**. In the open meal, it's in the `•••` at the top. |
+| A saved meal | On the Meals tab, swipe it right or press and hold it, or use the `•••` in the open meal. |
+| A recipe | On the Recipes tab, swipe it right or press and hold it, or use the `•••` in the open recipe. |
 | A pantry food | On the Pantry tab, swipe it right or press and hold it. |
 | A food in a meal | In the open meal, swipe the food right and tap **Share**. |
 | A food in your library | In `More → Food library`, swipe it right or press and hold it. |
@@ -43,15 +43,15 @@ Tap the link, or accept the AirDrop. Residual opens a sheet titled Shared with y
 
 What you can do depends on what was sent:
 
-- A meal: **Save as a favorite meal** keeps it on Meals. **Add to days…** puts it on any days you pick, as a plan. Nothing counts until you log what you ate, and your solver fine-tunes it with the rest of your day.
+- A meal: **Save as a Favorite Meal** keeps it on Meals. **Add to Days…** puts it on any days you pick, as a plan. Nothing counts until you log what you ate, and your solver fine-tunes it with the rest of your day.
 - A recipe: **Save to your recipes**. Add it to any meal from Add food, under Recipes, by weight.
-- A food: **Add to pantry**, or **Save as a favorite**.
+- A food: **Add to Pantry**, or **Save as a favorite**.
 
-**Not now**, or swiping the sheet down, closes it without keeping anything.
+**Not Now**, or swiping the sheet down, closes it without keeping anything.
 
 ## Sized for you
 
-When the person who sent a meal plans for a different number of calories than you do, the sheet offers two ways to take it: **As shared**, their portions unchanged, or **Sized for me**, with a percentage. Sized for me scales every portion by your daily calories against theirs, kept between half and double. The line under the choice says what it means, for example “81% of their portions, from your daily calories (2100 vs their 2600).”
+When the person who sent a meal plans for a different number of calories than you do, the sheet offers two ways to take it: **As shared**, their portions unchanged, or **Sized for Me**, with a percentage. Sized for Me scales every portion by your daily calories against theirs, kept between half and double. The line under the choice says what it means, for example “81% of their portions, from your daily calories (2100 vs their 2600).”
 
 When the two calorie targets are the same, or one isn't known, the meal comes as shared and there's no choice to make.
 

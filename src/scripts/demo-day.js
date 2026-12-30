@@ -15,11 +15,12 @@ export const lunch = [
   { name: 'Olive oil', per100: [0, 0, 100], ref: 10 },
 ];
 
+// max is the most the app would put in one meal (PortionLimit.cap for the food and its planned amount).
 export const ahead = [
-  { meal: 'Dinner', name: 'Pork tenderloin, raw', per100: [21, 0, 3.5], ref: 280 },
-  { meal: 'Dinner', name: 'Basmati rice, dry', per100: [8, 78, 0.6], ref: 60 },
-  { meal: 'Dinner', name: 'Olive oil', per100: [0, 0, 100], ref: 25 },
-  { meal: 'Dinner', name: 'Green beans', per100: [1.8, 7, 0.1], ref: 150 },
-  { meal: 'Snack', name: 'Greek yogurt, 2%', per100: [10, 3.6, 2], ref: 300 },
-  { meal: 'Snack', name: 'Almonds', per100: [21, 22, 50], ref: 30 },
+  { meal: 'Dinner', name: 'Pork tenderloin, raw', per100: [21, 0, 3.5], ref: 280, max: 300 },
+  { meal: 'Dinner', name: 'Basmati rice, dry', per100: [8, 78, 0.6], ref: 60, max: 95 },
+  { meal: 'Dinner', name: 'Olive oil', per100: [0, 0, 100], ref: 25, max: 30 },
+  { meal: 'Dinner', name: 'Green beans', per100: [1.8, 7, 0.1], ref: 150, max: 230 },
+  { meal: 'Snack', name: 'Greek yogurt, 2%', per100: [10, 3.6, 2], ref: 300, max: 300 },
+  { meal: 'Snack', name: 'Almonds', per100: [21, 22, 50], ref: 30, max: 50 },
 ];

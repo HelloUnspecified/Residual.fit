@@ -11,7 +11,7 @@
 import type { Roadmap } from '../lib/roadmap.ts';
 
 export const roadmap: Roadmap = {
-  updated: '18 November 2026',
+  updated: '30 December 2026',
 
   items: [
     // Next: decided, and up after Now.

@@ -46,7 +46,7 @@ const bars = rows.slice(1).map((r) => ({ macro: r.key, name: r.key === 'p' ? 'Pr
           <p class="amount__foot">With white rice 250 g and olive oil 10 g.</p>
         </div>
 
-        <p class="small muted live__rules">A port of the app's solver, running in your browser. How it decides: calories first, then protein, then carbs; fat floats; nothing shrinks below half its plan or grows past double; portions on a 5 g grid. Nothing changes until you press the button.</p>
+        <p class="small muted live__rules">A port of the app's solver, running in your browser. How it decides: calories first, then protein, then carbs; fat floats. It gets the day into range, then as close to your numbers as it can. Nothing shrinks below half its plan or grows past double; portions on a 5 g grid. Nothing changes until you press the button.</p>
       </div>
 
       <div class="today" data-ui data-reveal="scale" style="--i:2" aria-live="polite">
@@ -86,7 +86,7 @@ const bars = rows.slice(1).map((r) => ({ macro: r.key, name: r.key === 'p' ? 'Pr
 
         <div class="today__action">
           <button type="button" class="pill" data-pill data-tone="key" disabled>
-            <span class="pill__title" data-pill-title>Log snack</span>
+            <span class="pill__title" data-pill-title>Log Snack</span>
             <span class="pill__detail" data-pill-detail hidden></span>
           </button>
         </div>
@@ -126,7 +126,7 @@ const bars = rows.slice(1).map((r) => ({ macro: r.key, name: r.key === 'p' ? 'Pr
     const status = forecast(rows, total);
     const off = status.severity !== 'onTrack';
     const tone = off ? 'warn' : 'good';
-    const fix = off ? solve(rows, logged, ahead) : null;
+    const fix = off ? solve(rows, logged, ahead, current) : null;
     const canClose = fix !== null && fix.grams.some((g: number, i: number) => g !== current[i]);
 
     // The hero.
@@ -192,7 +192,7 @@ const bars = rows.slice(1).map((r) => ({ macro: r.key, name: r.key === 'p' ? 'Pr
     // The one button.
     pill.dataset.tone = canClose ? 'warn' : 'key';
     pill.disabled = !canClose;
-    root.querySelector('[data-pill-title]')!.textContent = canClose ? 'Close the residual' : 'Log snack';
+    root.querySelector('[data-pill-title]')!.textContent = canClose ? 'Close the Residual' : 'Log Snack';
     const detail = root.querySelector<HTMLElement>('[data-pill-detail]')!;
     detail.hidden = !canClose;
     detail.textContent = 'Re-size the 2 meals ahead';

@@ -3,7 +3,7 @@ title: How calories, portions and re-sizing are worked out
 description: The arithmetic behind Residual’s numbers, why they can differ from a label or another app, how amounts and units work, and the rules the solver follows when it re-sizes a day.
 lead: Every number in Residual comes from the grams of protein, carbs and fat in what you plan and eat. This page is the arithmetic, the units, and the rules the solver keeps to.
 order: 1
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -30,7 +30,7 @@ Residual counts every gram of carbohydrate at 4 calories, fiber included. USDA, 
 
 A day with 35 g of fiber lands roughly 70 to 140 calories above what another tracker shows for the same foods and grams. That's deliberate, and it's one of the FDA's own label methods. It keeps calories a plain function of your macros, so the day can be balanced on all four at once. It also errs the safe way for losing weight: a day that lands on target here is a little under by USDA's count.
 
-Nothing is hidden. A matched food shows its source's number beside Residual's, such as "USDA 23 · macros 30", and the export carries both.
+Nothing is hidden. When a matched food's source gives calories at least 10 kcal and 10% away from Residual's, they show under Residual's number, such as "USDA 105 kcal" or "label 70 kcal". The export carries both.
 
 ## Why a label's calories can differ
 
@@ -59,9 +59,11 @@ So you don't need a food scale. A scale is the most accurate, but measuring cups
 | Food | Grams (g), Ounces (oz) |
 | Drinks | Milliliters (mL), Fluid ounces (fl oz), Cups, Tablespoons (tbsp), Teaspoons (tsp) |
 
-To measure one food differently, tap the unit beside its amount in a meal. Cups, spoons and milliliters are offered for a drink, or a food whose density is known; a cup of flour would be a guess, so it isn't. A drink whose label gives only milliliters is weighed at its kind's density, or as water when that isn't known.
+To measure a food differently, open it in your pantry and pick a unit under **Measure in**; it then shows in that unit in your plans and every meal you haven't logged. To change it in one meal only, tap the unit beside its amount there. Cups, spoons and milliliters are offered for a drink, or a food whose density is known; a cup of flour would be a guess, so it isn't. A drink whose label gives only milliliters is weighed at its kind's density, or as water when that isn't known.
 
-**Servings** is offered for a food whose serving weight is known, such as a bar. It isn't one of the choices in Units. A food you size by the serving is planned and re-sized in whole servings. See [Keep a pantry, and size foods by the serving](/help/your-food/pantry/).
+**Servings** is offered for a food whose serving weight is known, such as a bar. It isn't one of the choices in Units. A food measured in servings is planned and re-sized in whole servings. See [Keep a pantry, and pick each food's unit](/help/your-food/pantry/).
+
+A food measured in cups reads and moves in tablespoons below a quarter cup, and in teaspoons below half a tablespoon.
 
 ## Where a food's numbers come from
 
@@ -74,8 +76,9 @@ When you close the residual, the solver re-sizes the meals you haven't eaten. It
 - Targets land in the order they're listed on `More → Daily targets`, usually calories, then protein, carbs and fat. A later target is never allowed to push an earlier one out of its range.
 - A target set to **Floats** is aimed for after the others, and missing it never marks the day off.
 - Landing anywhere inside a range counts as on target.
-- Each portion changes as little as it can: never below about half or above about double what was planned.
-- New amounts snap to **Round portions to** on Daily targets, 5 g unless you change it. A food sized by the serving moves a whole serving at a time.
+- Once every target is in range, it goes on to get each one as close to its number as it can, in the same order.
+- A portion is never below about half or above about double what was planned.
+- New amounts snap to **Round portions to** on Daily targets, 5 g unless you change it. A food measured in servings moves a whole serving at a time.
 - Re-sizing is plain arithmetic, never AI. The same day gives the same portions, and re-sizing a day that hasn't changed changes nothing.
 - A day already in range is left alone. If every target sits inside its range, nothing is re-sized.
 

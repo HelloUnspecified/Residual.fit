@@ -3,7 +3,7 @@ title: Everything in More, and how to reach support
 description: A map of Residual’s More tab, section by section, and how to get help, report a bug or suggest a feature from Support & feedback.
 lead: More is the last tab. It holds what shapes your plans, how the app looks, your subscription and data, and the way to reach us.
 order: 3
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -19,7 +19,7 @@ More is grouped by what you'd come for, most often first. Recipes, Meals and Pan
 | (no heading) | **Help**, with the practice day and short answers. **Support & feedback**. |
 | Account and data | **Residual Plus**. **iCloud sync**, which says On or Off. **Export to a spreadsheet**. |
 | Share | **Share Residual**, a link to the app. **Newsletter & updates**. |
-| About | **About Residual**. **Legal**: Terms of Use, Privacy Policy and Health disclaimer. **Rate Residual**. |
+| About | **About Residual**, with a link to the release notes. **Legal**: Terms of Use, Privacy Policy and Health disclaimer. **Rate Residual**. |
 
 When a newer version is in the App Store, About also has a row that reads Update to Residual and the version number.
 
@@ -49,7 +49,7 @@ Open `More → Support & feedback`. Each of the three rows opens an email to sup
 
 The email already has your app version, iOS version and iPhone model in it, so we can reproduce what you saw. The same three show under This device on the screen. A screenshot helps. We read every message.
 
-If your iPhone has no mail account set up, Residual says “No email account”. Tap **Copy address** and write to us from any email app.
+If your iPhone has no mail account set up, Residual says “No Email Account”. Tap **Copy Address** and write to us from any email app.
 
 Under Common questions, the same screen has short answers to what people ask most, from “As close as it gets” to sync between devices.
 
@@ -60,7 +60,7 @@ You can also write to support@residual.fit from anywhere, without the app.
 `More → Newsletter & updates` signs you up for what's new in Residual, what's coming next, and tips for planning your days, a few emails a month at most.
 
 1. Type your address under Your email.
-2. Tap **Sign me up**.
+2. Tap **Sign Me Up**.
 3. Open the confirmation email and tap its link.
 
 You're on the list once you tap that link. Every email after has an unsubscribe link. If it says “Couldn't sign you up right now. Check your connection and try again.”, do that.

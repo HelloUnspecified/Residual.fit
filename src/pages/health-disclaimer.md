@@ -4,7 +4,7 @@ title: Health disclaimer
 description: Residual helps you plan and log what you eat. It isn't medical or nutrition advice, its numbers are estimates, and you're responsible for what you eat.
 heading: Not medical advice
 lead: Residual helps you plan and log what you eat. It's a tool, not a health professional.
-updated: 26 October 2026
+updated: 22 December 2026
 ---
 
 <!-- The same text the app shows, from HealthDisclaimer.swift in the app repo. Change the two together. -->
@@ -23,7 +23,7 @@ Food data, AI suggestions, and the portions Residual works out can be wrong. Che
 
 ## Allergies and conditions
 
-Residual and its AI don't know your medical history or allergies. Make sure every food is safe for you.
+Residual and its AI don't know your medical history. Foods to avoid keeps the foods you name out of plans, but it can't see every ingredient in a dish or on a label. Make sure every food is safe for you.
 
 ## Ask a professional first
 

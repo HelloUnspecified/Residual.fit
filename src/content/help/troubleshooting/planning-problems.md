@@ -3,7 +3,7 @@ title: A plan isn’t by Claude, or planning didn’t work
 description: Why a plan says Planned by Apple Intelligence or Built from your pantry, what each planning message in Residual means, and what to do about it.
 lead: Every plan says who wrote it. When Claude didn’t, the plan says why, and the next planner in line took over. Whoever writes it, Residual’s solver sizes every portion to land your targets.
 order: 2
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 problem: true
 ---
@@ -33,31 +33,41 @@ No line at all means you have Claude turned off. Check `More → AI planning`: t
 
 ## “expect rough portions”
 
-“This day was built from your pantry and the food library — expect rough portions.” Neither Claude nor Apple Intelligence planned it, so the meals were put together from your own foods. The solver still sizes every portion, but the mix of foods may not be what you'd choose. Edit any meal after you accept, or turn on Claude or Apple Intelligence and plan again.
+“This day was built from your pantry and the food library — expect rough portions.” Neither Claude nor Apple Intelligence planned it, so the meals were put together from your own foods. The solver still sizes every portion, but the mix of foods may not be what you'd choose. Change its foods in the review or after you accept, or turn on Claude or Apple Intelligence and plan again.
 
 A plan built this way can't be refined. The review says “Refining needs Claude or Apple's on-device model. This plan was built from your foods; edit any meal after you accept it.”
 
 ## “Planning didn't work”
 
-“Couldn't build a plan right now. Check your connection and try again — or add meals yourself.” No planner came back with a plan. Check your connection and tap the plan button again. You can always build the day by hand: tap the `+` at the bottom of Today, then **Add a meal**. See [Add meals, foods and notes yourself](/help/planning/build-a-day/).
+“Couldn't build a plan right now. Check your connection and try again — or add meals yourself.” No planner came back with a plan. Check your connection and tap the plan button again. You can always build the day by hand: tap the `•••` at the bottom of Today, then **Add a Meal**. See [Add meals, foods and notes yourself](/help/planning/build-a-day/).
 
 ## “Your plan hasn't changed”
 
-You asked to refine a meal or the whole plan, and nothing came back. The plan on screen stays as it was, and the message says why:
+You asked to refine a meal or the whole plan, and nothing came back. The plan on screen stays as it was, and a note at the top of the review says why:
 
 - “You've reached today's Claude limit. Claude is back tomorrow, or edit any meal after you accept this plan.”
 - “You're offline. Try again when you're connected, or edit any meal after you accept this plan.”
 - “Claude couldn't make that change. Try again, or edit any meal after you accept this plan.”
 - “That change couldn't be made. Try again, or edit any meal after you accept this plan.”
 
-Accepting the plan as it is and changing a meal afterwards always works.
+You can still change any food in the plan yourself: tap it to set its amount, swap it or remove it.
+
+## A photo of a plan can't be read
+
+**Plan from a Photo** says what went wrong:
+
+- “Couldn't open that. Try a photo, a screenshot or a PDF.” The file isn't one Residual can read.
+- “Couldn't read that. Try again, or try a sharper photo.”
+- “Couldn't find a meal with foods in that. Try a sharper photo of the whole page.” Lay the page flat and get all of it in frame, meal names included.
+
+How it works is in [Plan a day from a photo](/help/planning/plan-from-a-photo/).
 
 ## Asking Claude for a food in Close the residual
 
 When your own foods can't close the day, the review offers **Ask Claude for something to add**. If it can't help, the line under it says why:
 
 - “Your amounts changed while Claude answered. Ask again.” You moved a food while waiting. Tap it again.
-- “Claude suggested …, but it doesn't bring the day closer.” The food it picked didn't help. Try **Add a food** yourself.
+- “Claude suggested …, but it doesn't bring the day closer.” The food it picked didn't help. Try **Add a Food** yourself.
 - “Claude didn't find a food that fits. Add one to a meal yourself, or apply and see more ways.”
 - “You've used today's Claude requests. Add a food yourself, or ask again tomorrow.”
 - “You're offline. Connect to ask Claude.”

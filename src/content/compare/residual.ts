@@ -1,5 +1,5 @@
 // Residual's own column on the compare pages, and the lines about Residual every page shares. It describes app
-// version 1.1.0, from this site's Features, Pricing and Privacy pages. Prices, plan names, the trial and the minimum
+// version 1.2.0, from this site's Features, Pricing and Privacy pages. Prices, plan names, the trial and the minimum
 // iOS come from src/site.ts, so they follow it; never type them here.
 //
 // `roadmap: true` marks a cell whose detail says the thing is planned. Those cells, and the {roadmap} mark in the
@@ -16,7 +16,7 @@ const orList = (items: string[]) => (items.length > 1 ? `${items.slice(0, -1).jo
 export const residual = {
   name: site.name,
   /** The app version this column describes. */
-  version: '1.1.0',
+  version: '1.2.0',
   cells: {
     plans: { mark: 'yes', short: 'Yes, from your own food', detail: 'Yes. Claude, Apple Intelligence on your iPhone, or your pantry and saved meals draft the day from food you keep; Claude only if you allow it.' },
     resize: { mark: 'yes', short: 'Yes', detail: 'Yes: the same foods in new amounts, after you review them.' },

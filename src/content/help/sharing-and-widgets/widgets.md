@@ -3,7 +3,7 @@ title: Add Residual widgets
 description: Residual has six widgets for the Home Screen and the Lock Screen. What each one shows, the sizes it comes in, and what tapping it does.
 lead: Residual’s widgets show today without opening the app. They show where the day will land, what you’ve eaten, what’s left, and the next meal. There are six, and most come in more than one size.
 order: 2
-updated: 13 November 2026
+updated: 23 December 2026
 since: "1.0"
 ---
 
@@ -33,8 +33,8 @@ Every widget shows today. They update as you plan and log in the app.
 
 Tapping a widget opens Residual on Today. Some widgets also have a button for the next step:
 
-- **Log** and the next meal's name, such as Log lunch, opens that meal ready to log. It never logs anything by itself, so you still check the amounts and tap **Log meal** in the app.
-- **Plan today**, when nothing is planned yet, opens Today so you can plan it.
+- **Log** and the next meal's name, such as Log Lunch, opens that meal ready to log. It never logs anything by itself, so you still check the amounts and tap **Log Meal** in the app.
+- **Plan Today**, when nothing is planned yet, opens Today so you can plan it.
 
 How logging works from there is in [Log a meal as planned](/help/logging/log-as-planned/).
 
